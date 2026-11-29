@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'">
 <title>Szachy</title>
 <style>
 :root{--bg:#f3efe6;--fg:#222;--card:#fff;--l:#f0d9b5;--d:#b58863;--ac:#2f6f4f;--bd:#d6cfc0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -107,6 +108,34 @@ body::before{animation:drift 8s linear infinite}@keyframes drift{to{background-p
 #tp .big{font-weight:800;color:var(--gold2)}.tg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin:14px 0}
 .sw{min-width:0;padding:10px 6px;font-size:.8rem;margin:0}.sw span{display:block;width:46px;height:46px;margin:0 auto 6px;border-radius:8px}
 #ll .card{margin:10px auto}
+.inp,.scr select{font:inherit;background:#131c17;color:var(--fg);border:1px solid #41564a;border-radius:8px;padding:8px 10px;margin:3px;max-width:100%}
+.inp.s{width:64px;text-align:center}
+.scr.wide{max-width:780px}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:8px 0;padding:8px;border-radius:12px;background:rgba(255,255,255,.05)}
+.sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin:14px 0;text-align:left}
+.sec h3{margin:0 0 8px;color:var(--gold2)}
+button.sm{min-width:0;padding:7px 10px;margin:3px;font-size:.85rem}
+.sec label{margin:0 6px;white-space:nowrap}
+.pv{display:inline-block;width:22px;height:22px;vertical-align:middle}.pv svg{width:100%;height:100%}
+.mk{outline:3px solid #d4a73a;outline-offset:-3px}.mk::before{content:"";position:absolute;inset:0;background:rgba(212,167,58,.28);pointer-events:none}.tb{position:absolute;right:2px;top:2px;font:700 .6rem system-ui;font-style:normal;background:#d4a73a;color:#241a05;border-radius:99px;padding:0 5px;pointer-events:none}
+.csrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.csl{flex:1 1 320px;min-width:0}
+.pvw{flex:0 0 244px;margin:0 auto;padding:10px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);text-align:center}
+.pvh{font-weight:700;color:var(--gold2);margin-bottom:6px}
+#pvb{--s:28px;display:grid;grid-template-columns:repeat(8,var(--s));width:calc(var(--s)*8);margin:8px auto;border-radius:4px;overflow:hidden;box-shadow:0 0 0 3px var(--f2,#9a7a45),0 6px 16px rgba(0,0,0,.5)}
+#pvb .sq{cursor:pointer}#pvb .sq.tgd{box-shadow:inset 0 0 0 3px #ffb300}.pvt{font-size:.75rem;text-align:left;margin:4px 0;padding:4px 6px;border-radius:8px;background:rgba(255,179,0,.15)}
+button.xs{min-width:0;padding:4px 7px;margin:2px;font-size:.72rem;border-radius:7px}
+#pvb .sq .fzi,#pvb .sq .pri{position:absolute;left:1px;bottom:0;font:.55rem system-ui;font-style:normal;pointer-events:none;line-height:1}#pvb .sq .pri{left:auto;right:1px}
+#pvb .sq.sel2{box-shadow:inset 0 0 0 3px #29b6f6}
+.pvtools{text-align:left;margin:4px 0}.pvtools b{font-size:.7rem;opacity:.8;display:block;margin:6px 0 1px}.pvtools input[type=text],.pvtools input[type=number]{font:inherit;font-size:.78rem;padding:3px 6px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);width:100%}.pvtools input[type=number]{width:60px}
+.pvinfo{font-size:.74rem;text-align:left;margin:4px 0;padding:6px 8px;border-radius:8px;background:rgba(41,182,246,.15);line-height:1.4;word-break:break-word}
+#pal button.on{outline:3px solid #ffb300;outline-offset:-3px;background:rgba(255,179,0,.28)}
+#pal .palsel{width:100%;margin:2px 0 8px;padding:6px 8px;border-radius:10px;background:rgba(255,179,0,.16);font-size:.9rem}
+#pal .pselg{display:inline-block;width:30px;height:30px;vertical-align:middle;font-size:0}#pal .pselg svg{width:100%;height:100%}
+#pal #trash{width:100%;max-width:none;margin:8px 0 2px;padding:12px;font-size:.95rem;border:2px dashed #e57373;border-radius:12px;background:rgba(229,115,115,.12);color:inherit}
+#pal #trash.on{outline:3px solid #ffb300;outline-offset:-3px;background:rgba(229,115,115,.3)}#pal #trash.hot{background:rgba(229,57,53,.55);transform:scale(1.02)}
+button.xs .pvpg{display:block;width:26px;height:26px;font-size:0}button.xs .pvpg svg{width:100%;height:100%;display:block}
+.pvs{font-size:.8rem;line-height:1.35;min-height:2.6em;word-break:break-word}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cdc3aa"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6a6a"/><stop offset="1" stop-color="#151515"/></linearGradient>
 <symbol id="P" viewBox="0 0 45 45"><path class="po" d="M22.5 9a4.2 4.2 0 0 0-2.6 7.5c-2.5 1.3-4.2 3.8-4.2 6.7 0 2 .9 3.7 2.200 4.900C14.400 29.600 11 33.500 11 38.500h23c0-5-3.400-8.900-6.900-10.400 1.300-1.200 2.200-2.900 2.200-4.900 0-2.900-1.700-5.400-4.200-6.700A4.200 4.200 0 0 0 22.500 9z"/></symbol>
@@ -122,6 +151,8 @@ body::before{animation:drift 8s linear infinite}@keyframes drift{to{background-p
 <button class="big card" onclick="show('lan');$('#lt').textContent='LAN'"><b>🖧 Przez sieć LAN</b><small>Dwa komputery w tej samej sieci</small></button>
 <button class="big card" onclick="show('lan');$('#lt').textContent='Online'"><b>🌐 Online</b><small>Z kimkolwiek przez internet</small></button>
 <button class="big card" onclick="show('learn')"><b>🎓 Tryb nauki</b><small>Gambity i obrony krok po kroku</small></button>
+<button class="big card" onclick="show('mods');mrender()"><b>🛠 Kreator modów</b><small>Własne zasady i figury, eksport JSON, udostępnianie</small></button>
+<button class="big card" onclick="show('acc');accUI()"><b>👤 Konto</b><small id="mu">Niezalogowany</small></button>
 <button onclick="themes()">🎨 Motyw planszy</button></section>
 
 <section id="lan" class="scr" hidden><h1 id="lt">LAN</h1><p class="hint">Ten sam 6-literowy kod działa w sieci lokalnej i przez internet.</p>
@@ -143,6 +174,9 @@ body::before{animation:drift 8s linear infinite}@keyframes drift{to{background-p
 
 <section id="learn" class="scr" hidden><h1>🎓 Tryb nauki</h1><p class="hint">Wybierz wariant. Grasz ruchy z teorii, a rywal odpowiada automatycznie.</p><div id="ll"></div><button onclick="location.reload()">← Menu</button></section>
 <section id="choose" class="scr" hidden><h1>Tryb gry</h1>
+<div id="oprow"><p>Przeciwnik:</p>
+<button data-o="h" onclick="botOpp('h')">👥 Drugi gracz</button><button data-o="eri" onclick="botOpp('eri')">🦭 Erignathus · 750</button><button data-o="was" onclick="botOpp('was')">🥸 Pan Wąs · 1200</button><button data-o="sf" onclick="botOpp('sf')">🐟 Stockfish</button>
+<div id="sfrow" hidden><p class="hint">Stockfish ładuje się z internetu (tylko klasyczne szachy; w modach zagra za niego Pan Wąs).</p><p>Poziom: <b id="sflv">10</b> / 20 <small>(20 = pełna siła)</small></p><input type="range" id="sfl" min="0" max="20" value="10" oninput="$('#sflv').textContent=this.value" style="width:80%"></div></div>
 <div id="colrow"><p>Twój kolor:</p>
 <button data-c="w" onclick="pick('w')">Białe</button><button data-c="b" onclick="pick('b')">Czarne</button><button data-c="r" onclick="pick('r')">Losowo</button></div>
 <button class="big" onclick="begin(0)">Graj klasycznie</button>
@@ -155,6 +189,13 @@ body::before{animation:drift 8s linear infinite}@keyframes drift{to{background-p
 <div id="pal" onclick="palc(event)" hidden></div>
 <div id="ctl"></div></section>
 
+<section id="acc" class="scr" hidden></section>
+<section id="mods" class="scr wide" hidden><h1>🛠 Kreator modów</h1><div id="mst" class="hint"></div>
+<button class="on" onclick="modNew()">➕ Nowy mod</button><button onclick="openDocs()">📖 Dokumentacja chess#</button><button onclick="show('acc');accUI()">👤 Konto</button><button onclick="location.reload()">← Menu</button>
+<div class="sec"><h3>📥 Import JSON</h3><input type="file" id="mf" accept=".json,application/json" onchange="modFile(this)"><textarea id="mp" placeholder="…lub wklej JSON moda"></textarea><button class="sm" onclick="modImport($('#mp').value);$('#mp').value=''">Importuj z pola</button></div>
+<div class="sec"><h3>🌐 Pobierz publiczne mody</h3><p class="hint">Wpisz 6-literowy kod wydawcy (widoczny na jego koncie). Wydawca musi mieć otwartą stronę. Kliknięcie „Pobierz” zapisuje mod w Twojej bibliotece.</p><input id="pc" class="inp" maxlength="6" placeholder="KOD" style="text-transform:uppercase"><button class="sm on" onclick="pubGet($('#pc').value)">Pokaż mody</button><div id="pl"></div></div>
+<div class="sec"><h3>📚 Moja biblioteka</h3><div id="ml"></div></div></section>
+<section id="medit" class="scr wide" hidden></section>
 <div id="tp" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -179,11 +220,11 @@ function themes(){const p=$('#tp');p.hidden=false;p.innerHTML='<div class="box">
 theme(ti);
 let S,net=0,sel=-1,pal='',flip=0,LM=[],pc,dc,note='',pm=[];
 function fen(s){const b=[];for(const ch of s){if(ch=='/')continue;if(+ch)for(let k=0;k<+ch;k++)b.push('');else b.push((ch==ch.toUpperCase()?'w':'b')+ch.toUpperCase())}return b}
-const fresh=()=>({b:fen(START),turn:'w',c:'KQkq',ep:-1,last:null,ph:'wait',hc:'w',pick:'w'});
+const fresh=()=>({b:fen(SF()),turn:'w',c:'KQkq',ep:-1,last:null,ph:'wait',hc:'w',pick:'w'});
 function show(id){document.querySelectorAll('.scr').forEach(e=>e.hidden=e.id!=id)}
 function cp(id){const t=$('#'+id);t.select();try{document.execCommand('copy')}catch(e){}if(window.event&&event.target)event.target.textContent='Skopiowano ✓'}
 
-function att(b,s,by){const r=s>>3,f=s&7;
+function att(b,s,by){if(MOD)return attM(b,s,by);const r=s>>3,f=s&7;
  const at=(R,F,t)=>R>=0&&R<8&&F>=0&&F<8&&b[R*8+F]==by+t;
  const pr=by=='w'?r+1:r-1;
  if(at(pr,f-1,'P')||at(pr,f+1,'P'))return 1;
@@ -191,7 +232,7 @@ function att(b,s,by){const r=s>>3,f=s&7;
  for(const[d,e]of K){if(at(r+d,f+e,'K'))return 1;
   let R=r+d,F=f+e;while(R>=0&&R<8&&F>=0&&F<8){const p=b[R*8+F];if(p){if(p[0]==by&&(p[1]=='Q'||p[1]==(d&&e?'B':'R')))return 1;break}R+=d;F+=e}}
  return 0}
-function gen(S){const{b,turn:t,c,ep}=S,o=t=='w'?'b':'w',out=[];
+function gen(S){if(MOD)return genMod(S);const{b,turn:t,c,ep}=S,o=t=='w'?'b':'w',out=[];
  for(let i=0;i<64;i++){const p=b[i];if(!p||p[0]!=t)continue;const r=i>>3,f=i&7,k=p[1];
   if(k=='P'){const d=t=='w'?-1:1,R=r+d,pr=R==(t=='w'?0:7);
    const add=to=>{if(pr)for(const q of'QRBN')out.push({f:i,t:to,pr:q});else out.push({f:i,t:to})};
@@ -212,7 +253,7 @@ function apply(S,m,fast){const b=[...S.b],t=S.turn;let ep=-1,c=S.c;const cap=S.b
  if(m.dp)ep=(m.f+m.t)/2;
  for(const s of[m.f,m.t]){const x={60:'KQ',63:'K',56:'Q',4:'kq',7:'k',0:'q'}[s];if(x)for(const ch of x)c=c.replace(ch,'')}
  const n={...S,b,turn:t=='w'?'b':'w',c,ep,last:[m.f,m.t],hm:(cap||pw)?0:(S.hm||0)+1};n.hist=fast?S.hist:[...(S.hist||[]),pk(n)];return n}
-function legal(S){return gen(S).filter(m=>{const n=apply(S,m,1),k=n.b.indexOf(S.turn+'K');return k<0||!att(n.b,k,n.turn)})}
+function legal(S){if(S.over)return[];return gen(S).filter(m=>{const n=apply(S,m,1),k=n.b.indexOf(S.turn+'K');return k<0||!att(n.b,k,n.turn)})}
 
 const pk=s=>s.b.join(',')+s.turn+s.c+(s.ep>=0&&gen(s).some(m=>m.ep)?s.ep:-1);
 function drawReason(s){
@@ -229,7 +270,7 @@ function san(S,m){const p=S.b[m.f][1],F='abcdefgh',sq=i=>F[i&7]+(8-(i>>3));let s
    if(o.length)d=o.some(x=>(x.f&7)==(m.f&7))?(o.some(x=>(x.f>>3)==(m.f>>3))?sq(m.f):sq(m.f)[1]):F[m.f&7];
    s=p+d+(cap?'x':'')+sq(m.t)}}
  const n=apply(S,m,1),k=n.b.indexOf(n.turn+'K');return s+(att(n.b,k,S.turn)?(legal(n).length?'+':'#'):'')}
-function play(m){const sn=san(S,m);S=apply(S,m);S.mv=[...(S.mv||[]),sn]}
+function play(m){const sn=san(S,m),pv=S;S=apply(S,m);S.mv=[...(S.mv||[]),sn];if(MOD&&SCR)runHooks(pv,m)}
 const OPEN=[
 {name:'Gambit Królewski',side:'w',desc:'Białe poświęcają pionka f4 dla szybkiego ataku.',line:'e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5'},
 {name:'Gambit Szkocki',side:'w',desc:'Otwarcie centrum kosztem pionka, szybki rozwój.',line:'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 O-O d6 c3 Nf6 cxd4 Bb6'},
@@ -242,7 +283,7 @@ const OPEN=[
 {name:'Obrona Skandynawska',side:'b',desc:'Czarne od razu atakują pionka e4.',line:'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5'},
 {name:'Gambit Budapeszteński + pułapka',side:'b',desc:'Zakończona matem w 8 ruchach, jeśli białe się pomylą!',line:'d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4 Nd3#'}
 ].map(o=>({...o,line:o.line.split(' ')}));
-function learnStart(i){LI=i;LRN={...OPEN[i],msg:''};net=0;S=fresh();Object.assign(S,{ph:'play',hm:0,mv:[]});S.hist=[pk(S)];flip=LRN.side=='b'?1:0;sel=-1;show('game');render();setTimeout(learnNext,500)}
+function learnStart(i){BOT=null;setMod(null);LI=i;LRN={...OPEN[i],msg:''};net=0;S=fresh();Object.assign(S,{ph:'play',hm:0,mv:[]});S.hist=[pk(S)];flip=LRN.side=='b'?1:0;sel=-1;show('game');render();setTimeout(learnNext,500)}
 function learnOk(m){if(!LRN)return true;const e=LRN.line[S.mv.length];if(!e||S.turn!=LRN.side)return true;
  if(strip(san(S,m))==strip(e)){LRN.msg='';return true}
  LRN.msg='❌ To nie ruch z teorii tej linii. Spróbuj jeszcze raz albo użyj podpowiedzi.';sel=-1;render();return false}
@@ -251,14 +292,14 @@ function learnNext(){if(!LRN||S.ph!='play')return;const e=LRN.line[S.mv.length];
 function learnHint(){const e=LRN.line[S.mv.length];if(!e)return;const m=legal(S).find(x=>strip(san(S,x))==strip(e));if(m){sel=m.f;LRN.msg='💡 Zagraj '+e+' (zaznaczona bierka i pole docelowe)';render()}}
 function slide(){const L=S.last;if(!L)return;const a=$('#bd .sq[data-i="'+L[0]+'"]'),b=$('#bd .sq[data-i="'+L[1]+'"]'),sp=b&&b.querySelector('span');if(!a||!sp)return;
  const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();sp.style.transition='none';sp.style.position='relative';sp.style.zIndex=9;sp.style.transform=`translate(${A.left-B.left}px,${A.top-B.top}px)`;sp.getBoundingClientRect();sp.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';sp.style.transform=''}
-function startLocal(){net=0;S=fresh();show('choose');$('#colrow').hidden=true}
+function startLocal(){BOT=null;net=0;S=fresh();S.pick='w';show('choose');$('#oprow').hidden=false;botOpp(BOTo);chooseUI()}
 function pick(c){S.pick=c;sync();chooseUI()}
 function chooseUI(){document.querySelectorAll('#colrow button').forEach(b=>b.classList.toggle('on',b.dataset.c==S.pick));if(net=='g')render()}
-function begin(setup){
+function begin(setup){BOT=null;botBusy=0;if(!net&&BOTo!='h')botInit();
  if(net=='h')S.hc=S.pick=='r'?(Math.random()<.5?'w':'b'):S.pick;
- Object.assign(S,{b:fen(START),turn:'w',c:'KQkq',ep:-1,last:null,ph:setup?'setup':'play'});S.hm=0;S.hist=[pk(S)];S.mv=[];
- sel=-1;pal='';show('game');sync();render()}
-function sync(){if(net=='h'&&room)post({t:'s',S})}
+ Object.assign(S,{b:fen(SF()),turn:'w',c:'KQkq',ep:-1,last:null,ph:setup?'setup':'play'});S.hm=0;S.hist=[pk(S)];S.mv=[];S.sv={};initTags();S.frz={};S.prt={};S.skip={};S.say='';delete S.over;if(!setup&&MOD&&SCR)runStart();
+ sel=-1;pal=setup?'wP':'';show('game');sync();render();if(BOT&&!setup)botKick()}
+function sync(){if(net=='h'&&room)post({t:'s',S,mod:MOD})}
 function myc(){return net?(net=='h'?S.hc:(S.hc=='w'?'b':'w')):null}
 
 function render(){
@@ -269,15 +310,15 @@ function render(){
  if(S.ph=='wait'){const n={w:'białe',b:'czarne',r:'losowy kolor'}[S.pick];msg=`Gospodarz wybiera kolor (${n}) i tryb gry…`}
  else if(S.ph=='setup')msg=net=='g'?'Gospodarz ustawia pozycję…':'Przeciągaj bierki (upuść poza planszą, by usunąć), potem kliknij Start';
  else if(!LM.length)msg=dr?'Remis — '+dr:chk?'Mat! Wygrywają '+(S.turn=='w'?'czarne':'białe'):'Pat — remis';
- else msg=(S.turn=='w'?'Ruch: białe':'Ruch: czarne')+(chk?' — szach!':'')+(net&&S.turn==me?' (Twój ruch)':'');
+ else msg=(S.turn=='w'?'Ruch: białe':'Ruch: czarne')+(chk?' — szach!':'')+(net&&S.turn==me?' (Twój ruch)':'')+(BOT&&S.turn==BOT.c&&LM.length?' — '+BOT.ic+' '+BOT.n+' myśli…':'')+(BOT&&BOT.warn?' ⚠ '+BOT.warn:'');
  $('#msg').textContent=note||msg;note='';
- $('#info').textContent=net?(S.ph=='wait'?'Jesteś gościem — widzisz wszystko na żywo':'Grasz '+(me=='w'?'białymi':'czarnymi')+(net=='g'?' (gość)':' (host)')):'';
+ $('#info').textContent=BOT?'Grasz z: '+BOT.ic+' '+BOT.n+(BOT.elo?' ('+BOT.elo+' Elo)':' (poziom '+BOT.skill+'/20)'):net?(S.ph=='wait'?'Jesteś gościem — widzisz wszystko na żywo':'Grasz '+(me=='w'?'białymi':'czarnymi')+(net=='g'?' (gość)':' (host)')):'';
  const tg=sel>=0?LM.filter(m=>m.f==sel).map(m=>m.t):[];let h='';
  for(let n=0;n<64;n++){const i=fl?63-n:n,p=S.b[i];
-  h+=`<div class="sq ${((i>>3)+(i&7))%2?'d':'l'}${i==sel?' sel':''}${S.last&&S.last.includes(i)?' lm':''}${chk&&i==kp?' ck':''}${tg.includes(i)?' tg':''}${tg.includes(i)&&(p||(i==S.ep&&S.b[sel][1]=='P'))?' cap':''}" data-i="${i}">${p?`<span class="${p[0]}">${U[p[1]]}\uFE0E</span>`:''}${n>>3==7?`<i class="fl">${'abcdefgh'[fl?7-(n&7):n&7]}</i>`:''}${(n&7)==0?`<i class="rk">${fl?(n>>3)+1:8-(n>>3)}</i>`:''}</div>`}
+  h+=`<div class="sq ${((i>>3)+(i&7))%2?'d':'l'}${i==sel?' sel':''}${S.last&&S.last.includes(i)?' lm':''}${chk&&i==kp?' ck':''}${S.mk&&S.mk[i]?' mk':''}${tg.includes(i)?' tg':''}${tg.includes(i)&&(p||(i==S.ep&&S.b[sel][1]=='P'))?' cap':''}" data-i="${i}"${S.tg&&S.tg[i]?` title="${esc(S.tg[i].join(', '))}"`:''}>${p?`<span class="${p[0]}">${U[p[1]]}\uFE0E</span>`:''}${S.tg&&S.tg[i]?'<i class=\"tb\">'+S.tg[i].length+'</i>':''}${n>>3==7?`<i class="fl">${'abcdefgh'[fl?7-(n&7):n&7]}</i>`:''}${(n&7)==0?`<i class="rk">${fl?(n>>3)+1:8-(n>>3)}</i>`:''}</div>`}
  $('#bd').innerHTML=h;
  {const top=fl?'w':'b',bot=fl?'b':'w',nm={w:'Białe',b:'Czarne'};
-  const bar=(c,id)=>{$(id).className='pbar'+(S.ph=='play'&&S.turn==c&&LM.length?' act':'');$(id).innerHTML=`<span class="av ${c}">${U.K}</span><b>${nm[c]}</b>${me==c?'<em>Ty</em>':''}<i class="dot"></i>`};
+  const bar=(c,id)=>{$(id).className='pbar'+(S.ph=='play'&&S.turn==c&&LM.length?' act':'');$(id).innerHTML=`<span class="av ${c}">${U.K}</span><b>${BOT&&BOT.c==c?BOT.ic+' '+BOT.n+(BOT.elo?' · '+BOT.elo:''):nm[c]}</b>${BOT?(BOT.c==c?'':'<em>Ty</em>'):(me==c?'<em>Ty</em>':'')}<i class="dot"></i>`};
   bar(top,'#pt');bar(bot,'#pbm');
   const ov=$('#ov');
   if(S.ph=='play'&&!LM.length){ov.hidden=false;ov.innerHTML=`<div class="box"><div class="big">${dr?'🤝 Remis':chk?'♚ Mat!':'🤝 Pat'}</div><p>${msg}</p>${net=='g'?'':'<button class="on" onclick="again()">Nowa gra</button>'}<button onclick="this.closest('#ov').hidden=true">Zobacz planszę</button></div>`}else ov.hidden=true;
@@ -285,17 +326,19 @@ function render(){
  {const mv=S.mv||[],e=$('#mvl');e.hidden=!mv.length;e.innerHTML=mv.map((x,i)=>(i%2?'':`<span class="n">${i/2+1}.</span>`)+`<span class="m${i==mv.length-1?' cur':''}">${x}</span>`).join('');e.scrollTop=1e5}
  {const L=$('#lrn');L.hidden=!LRN;if(LRN){const n=S.mv.length,t=LRN.line.length,dn=n>=t;L.innerHTML=`<b>${LRN.name}</b><br><span class="hint">${LRN.desc}</span><br>Postęp: ${Math.min(n,t)}/${t}<div class="bar"><i style="width:${Math.min(n,t)/t*100}%"></i></div>${dn?'🎉 Linia opanowana! Możesz grać dalej obiema stronami.':LRN.msg||(S.turn==LRN.side?'Twój ruch — zagraj ruch z teorii.':'Odpowiedź rywala…')}`}}
  const ps=S.ph=='setup'&&net!='g';$('#pal').hidden=!ps;
- if(ps){let x='';for(const c of'wb')for(const k of'KQRBNP')x+=`<button data-p="${c+k}" class="${c=='w'?'w2 ':''}${pal==c+k?'on':''}">${U[k]}\uFE0E</button>`;
-  x+=`<button data-p="" class="${pal===''?'on':''}">🗑</button><br><button data-a="std">Pozycja startowa</button><button data-a="clr">Wyczyść</button><button data-a="turn">Ruch: ${S.turn=='w'?'białe':'czarne'}</button><button class="on" data-a="go">Start ▶</button>`;
+ if(ps){let x='';for(const c of'wb')for(const k of pkeys())x+=`<button data-p="${c+k}" title="${c=='w'?'białe':'czarne'} ${esc(pnm(k))}" class="${c=='w'?'w2 ':''}${pal==c+k?'on':''}">${U[k]}\uFE0E</button>`;
+  x=`<div class="palsel">${pal?`Wybrana bierka: <span class="${pal[0]} pselg">${U[pal[1]]}\uFE0E</span> <b>${pal[0]=='w'?'białe':'czarne'} ${esc(pnm(pal[1]))}</b> — klikaj pola, by ją stawiać`:'Wybrane: <b>🗑 Gumka</b> — klikaj pola, by usuwać bierki'}</div>`+x;
+   x+=`<button id="trash" data-p="" class="${pal===''?'on':''}">🗑 Kosz — wybierz i klikaj bierki lub przeciągnij tu bierkę, by ją usunąć</button><br><button data-a="std">Pozycja startowa</button><button data-a="clr">Wyczyść</button><button data-a="turn">Ruch: ${S.turn=='w'?'białe':'czarne'}</button><button class="on" data-a="go">Start ▶</button>${EDB?'<button data-a="sv">💾 Zapisz jako start moda</button>':''}`;
   $('#pal').innerHTML=x}
- $('#ctl').innerHTML=(LRN?'<button onclick="learnHint()">💡 Podpowiedź</button><button onclick="learnStart(LI)">↻ Od nowa</button>':'')+`<button onclick="muted^=1;render()">${muted?'🔇':'🔊'}</button>`+(net?'':'<button onclick="flip^=1;render()">Obróć planszę</button>')+(net=='g'?'':'<button onclick="again()">Nowa gra</button>')+'<button onclick="themes()">🎨 Motyw planszy</button><button onclick="location.reload()">Menu</button>'}
+ $('#ctl').innerHTML=(BOT?'<button onclick="botUndo()">↶ Cofnij ruch</button>':'')+(LRN?'<button onclick="learnHint()">💡 Podpowiedź</button><button onclick="learnStart(LI)">↻ Od nowa</button>':'')+`<button onclick="muted^=1;render()">${muted?'🔇':'🔊'}</button>`+(net?'':'<button onclick="flip^=1;render()">Obróć planszę</button>')+(net=='g'?'':'<button onclick="again()">Nowa gra</button>')+'<button onclick="themes()">🎨 Motyw planszy</button><button onclick="location.reload()">Menu</button>'}
 
 function clk(e){if(dragged)return;const q=e.target.closest('.sq');if(!q)return;const i=+q.dataset.i;
  if(S.ph=='setup'){if(net=='g')return;S.b[i]=pal;sync();render();return}
  if(S.ph!='play'||!LM.length)return;
  if(net&&S.turn!=myc())return;
+ if(BOT&&(S.turn==BOT.c||botBusy))return;
  const p=S.b[i];
- if(p&&p[0]==S.turn){sel=i}
+ if(p&&p[0]==S.turn){sel=i;csUI('select',i)}
  else if(sel>=0){const ms=LM.filter(m=>m.f==sel&&m.t==i);
   if(ms.length){if(ms[0].pr){pm=ms;$('#pr').innerHTML=ms.map((m,k)=>`<button data-k="${k}" class="${S.turn=='w'?'w2':''}">${U[m.pr]}\uFE0E</button>`).join('');return}
    move(ms[0]);return}
@@ -303,11 +346,11 @@ function clk(e){if(dragged)return;const q=e.target.closest('.sq');if(!q)return;c
  render()}
 function prc(e){const b=e.target.closest('button');if(b)move(pm[+b.dataset.k])}
 function move(m){if(!learnOk(m))return;sel=-1;$('#pr').innerHTML='';
- if(net=='g')post({t:'m',m});else{play(m);sync()}render();if(LRN)setTimeout(learnNext,450)}
+ if(net=='g')post({t:'m',m});else{if(BOT)BH.push(S);play(m);sync()}render();if(LRN)setTimeout(learnNext,450);if(BOT)setTimeout(botNext,300)}
 function palc(e){const b=e.target.closest('button');if(!b)return;
  if(b.dataset.p!==undefined){pal=b.dataset.p;render();return}
  const a=b.dataset.a;
- if(a=='std'){S.b=fen(START);S.turn='w'}
+ if(a=='sv'){boardSave();return}if(a=='std'){S.b=fen(SF());S.turn='w'}
  if(a=='clr')S.b=Array(64).fill('');
  if(a=='turn')S.turn=S.turn=='w'?'b':'w';
  if(a=='go'){const b=S.b,o=S.turn=='w'?'b':'w';
@@ -316,9 +359,77 @@ function palc(e){const b=e.target.closest('button');if(!b)return;
   else if(att(b,b.indexOf(o+'K'),S.turn))note='Pozycja nielegalna: król strony nieruszającej się jest w szachu';
   else{const w=b[60]=='wK',k=b[4]=='bK';
    S.c=(w&&b[63]=='wR'?'K':'')+(w&&b[56]=='wR'?'Q':'')+(k&&b[7]=='bR'?'k':'')+(k&&b[0]=='bR'?'q':'');
-   S.ep=-1;S.last=null;S.ph='play';S.hm=0;S.hist=[pk(S)];S.mv=[]}}
- sync();render()}
-function again(){LRN=null;S.ph='wait';sel=-1;if(net=='h'){sync();show('choose');chooseUI()}else show('choose')}
+   S.ep=-1;S.last=null;S.ph='play';S.hm=0;S.hist=[pk(S)];S.mv=[];S.sv={};initTags();S.frz={};S.prt={};S.skip={};S.say='';delete S.over;if(MOD&&SCR)runStart()}}
+ sync();render();if(BOT&&S.ph=='play')botKick()}
+function again(){BOT=null;botBusy=0;LRN=null;S.ph='wait';sel=-1;if(net=='h'){sync();show('choose');chooseUI()}else show('choose')}
+
+/* ===== BOTY: Erignathus 750, Pan Wąs 1200, Stockfish ===== */
+let BOT=null,BOTc='w',botBusy=0,BH=[],SFW=null,SFcb=null,SFp=null;
+const BOTS={eri:{id:'eri',n:'Erignathus',elo:750,ic:'🦭'},was:{id:'was',n:'Pan Wąs',elo:1200,ic:'🥸'},sf:{id:'sf',n:'Stockfish',elo:0,ic:'🐟'}};
+const BV={P:100,N:320,B:330,R:500,Q:900,K:0};
+let BOTo='h';
+function botOpp(o){BOTo=o;document.querySelectorAll('#oprow button[data-o]').forEach(b=>b.classList.toggle('on',b.dataset.o==o));$('#colrow').hidden=o=='h';$('#sfrow').hidden=o!='sf'}
+/* ocena materiału i pozycji z punktu widzenia strony na ruchu */
+function evS(s){let v=0;for(let i=0;i<64;i++){const p=s.b[i];if(!p)continue;const c=p[0]=='w'?1:-1,k=p[1],r=i>>3,f=i&7,cen=3.5-Math.max(Math.abs(f-3.5),Math.abs(r-3.5));
+ let x=BV[k]!=null?BV[k]:300;if(k=='P')x+=(c>0?6-r:r-1)*6+cen*3;else if(k=='N'||k=='B')x+=cen*8;else if(k=='Q'||k=='R')x+=cen*1.5;v+=c*x}
+ return s.turn=='w'?v:-v}
+const mvOrd=(s,m)=>(BV[(s.b[m.t]||' ')[1]]||0)*10-(BV[s.b[m.f][1]]||0)/10+(m.pr?800:0);
+function nega(s,d,a,b,ply){
+ if(d<=0)return evS(s);
+ const L=legal(s);
+ if(!L.length){const k=s.b.indexOf(s.turn+'K');return k>=0&&att(s.b,k,s.turn=='w'?'b':'w')?-30000+ply:0}
+ L.sort((x,y)=>mvOrd(s,y)-mvOrd(s,x));
+ for(const m of L){const v=-nega(apply(s,m,1),d-1,-b,-a,ply+1);if(v>=b)return b;if(v>a)a=v}
+ return a}
+const rnd=L=>L[Math.random()*L.length|0];
+/* Erignathus ~750: 1 ruch w przód, spory szum, 25% ruchów zupełnie losowych */
+function botEri(){const L=legal(S);if(Math.random()<.25)return rnd(L);
+ let best=null,bs=-1e9;
+ for(const m of L){const n=apply(S,m,1);let sc=-evS(n)+Math.random()*260;
+  if(Math.random()<.6&&!legal(n).length){const k=n.b.indexOf(n.turn+'K');if(k>=0&&att(n.b,k,S.turn))sc+=5000}
+  if(sc>bs){bs=sc;best=m}}
+ return best}
+/* Pan Wąs ~1200: 2 ruchy w przód + lekki szum, czasem słabszy ruch */
+function botWas(){const L=legal(S);
+ const sc=L.map(m=>({m,v:-nega(apply(S,m,1),1,-1e5,1e5,1)+(Math.random()-.5)*80})).sort((a,b)=>b.v-a.v);
+ const r=Math.random();return sc[r<.1?Math.min(2,sc.length-1):r<.25?Math.min(1,sc.length-1):0].m}
+/* Stockfish (stockfish.js z cdnjs, w workerze z blobu) */
+const fullFen=s=>toFen(s.b)+' '+s.turn+' '+(s.c||'-')+' '+(s.ep>=0?'abcdefgh'[s.ep&7]+(8-(s.ep>>3)):'-')+' '+(s.hm||0)+' '+(Math.floor((s.mv||[]).length/2)+1);
+function sfInit(){
+ if(SFp)return SFp;
+ SFp=new Promise((res,rej)=>{try{
+  const url='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
+  const w=new Worker(URL.createObjectURL(new Blob(['importScripts("'+url+'");'],{type:'application/javascript'})));
+  let ok=0;const to=setTimeout(()=>{if(!ok){try{w.terminate()}catch(e){}rej(new Error('timeout'))}},25000);
+  w.onmessage=e=>{const l=String(e.data);if(l=='uciok')w.postMessage('isready');else if(l=='readyok'&&!ok){ok=1;clearTimeout(to);SFW=w;res()}else if(SFcb)SFcb(l)};
+  w.onerror=er=>{clearTimeout(to);rej(new Error('worker'))};
+  w.postMessage('uci')}catch(e){rej(e)}});
+ SFp.catch(()=>{SFp=null});return SFp}
+function sfBest(){return sfInit().then(()=>new Promise((res,rej)=>{
+ const to=setTimeout(()=>{SFcb=null;rej(new Error('timeout'))},BOT.ms+20000);
+ SFcb=l=>{if(l.startsWith('bestmove')){clearTimeout(to);SFcb=null;res(l.split(' ')[1])}};
+ SFW.postMessage('setoption name Skill Level value '+BOT.skill);
+ SFW.postMessage('position fen '+fullFen(S));SFW.postMessage('go movetime '+BOT.ms)}))}
+function uci2m(u){if(!u||u=='(none)')return null;const ix=x=>(8-(+x[1]))*8+x.charCodeAt(0)-97,f=ix(u.slice(0,2)),t=ix(u.slice(2,4)),pr=u[4]?u[4].toUpperCase():null;
+ const L=legal(S);return L.find(m=>m.f==f&&m.t==t&&(!m.pr||m.pr==(pr||'Q')))||L.find(m=>m.f==f&&m.t==t)||null}
+function botInit(){
+ BOT={...BOTS[BOTo],skill:+(($('#sfl')||{}).value||10)};BOT.ms=300+BOT.skill*60;
+ const me=S.pick=='r'?(Math.random()<.5?'w':'b'):(S.pick||'w');BOT.c=me=='w'?'b':'w';BH=[];flip=me=='b'?1:0;LRN=null;
+ if(BOT.id=='sf'&&MOD)BOT.warn='Stockfish gra tylko klasyczne szachy — za niego gra Pan Wąs'}
+function botKick(){
+ if(BOT.id=='sf'&&!BOT.warn){botBusy=1;note='🐟 Ładuję Stockfisha…';render();
+  sfInit().then(()=>{if(SFW)SFW.postMessage('ucinewgame')}).catch(()=>{if(BOT)BOT.warn='Stockfish się nie załadował (brak sieci?) — za niego gra Pan Wąs'}).then(()=>{botBusy=0;render();botNext()})}
+ else setTimeout(botNext,500)}
+function botNext(){
+ if(!BOT||S.ph!='play'||S.turn!=BOT.c||botBusy)return;
+ if(!legal(S).length||drawReason(S))return;
+ botBusy=1;render();const bot=BOT,snap=S;
+ const done=m=>{botBusy=0;if(BOT!==bot||S!==snap)return;if(!m)m=rnd(legal(S));play(m);sel=-1;render()};
+ const run=()=>{
+  if(bot.id=='sf'&&!bot.warn)sfBest().then(u=>done(uci2m(u))).catch(()=>{bot.warn='Stockfish nie odpowiada — za niego gra Pan Wąs';done(botWas())});
+  else setTimeout(()=>done(bot.id=='eri'?botEri():botWas()),20)};
+ setTimeout(run,350+Math.random()*450)}
+function botUndo(){if(botBusy||!BH.length)return;S=BH.pop();sel=-1;render()}
 
 /* Przeciąganie bierek w edytorze pozycji */
 let dg=null,dragged=0;
@@ -332,10 +443,10 @@ document.addEventListener('pointermove',e=>{
  if(!dg.on){if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)<6)return;dg.on=1;
   const g=document.createElement('div');g.className='gh '+dg.p[0];g.innerHTML=U[dg.p[1]];document.body.appendChild(g);dg.g=g;
   if(dg.from>=0){S.b[dg.from]='';render()}}
- dg.g.style.left=e.clientX+'px';dg.g.style.top=e.clientY+'px'});
+ dg.g.style.left=e.clientX+'px';dg.g.style.top=e.clientY+'px';{const tr=$('#trash'),el=document.elementFromPoint(e.clientX,e.clientY);if(tr)tr.classList.toggle('hot',!!(el&&el.closest('#trash')))}});
 function endDrag(e,ok){
  if(!dg)return;const d=dg;dg=null;if(!d.on)return;
- d.g.remove();dragged=1;setTimeout(()=>dragged=0,50);
+ d.g.remove();{const tr=$('#trash');if(tr)tr.classList.remove('hot')}dragged=1;setTimeout(()=>dragged=0,50);
  const el=ok&&document.elementFromPoint(e.clientX,e.clientY),sq=el&&el.closest('#bd .sq');
  if(sq)S.b[+sq.dataset.i]=d.p;else if(!ok&&d.from>=0)S.b[d.from]=d.p;
  sync();render()}
@@ -349,9 +460,9 @@ const AL='ABCDEFGHJKLMNPQRSTUVWXYZ',rc=()=>Array.from({length:6},()=>AL[Math.ran
 const noLib='Nie wczytała się biblioteka połączenia — sprawdź internet.';
 function hook(c){conn=c;c.on('data',recv);c.on('close',()=>recv({t:'left'}))}
 function recv(m){
- if(m.t=='joined'){if(!S)S=fresh();sync();if(!$('#host').hidden){show('choose');$('#colrow').hidden=false;chooseUI()}}
+ if(m.t=='joined'){if(!S)S=fresh();sync();if(!$('#host').hidden){show('choose');$('#colrow').hidden=false;$('#oprow').hidden=true;chooseUI()}}
  if(m.t=='left'){note='Rywal się rozłączył';if(S&&!$('#game').hidden)render()}
- if(m.t=='s'&&net=='g'){S=m.S;sel=-1;if($('#game').hidden)show('game');render()}
+ if(m.t=='s'&&net=='g'){setMod(m.mod?validMod(m.mod):null);S=m.S;sel=-1;if($('#game').hidden)show('game');render()}
  if(m.t=='m'&&net=='h'&&S.ph=='play'&&S.turn!=S.hc){const ok=legal(S).find(x=>x.f==m.m.f&&x.t==m.m.t&&x.pr==m.m.pr);if(ok){play(ok);sync();render()}}}
 function qr(url){const b=$('#hq');b.innerHTML='';b.style.display='inline-block';const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=()=>new QRCode(b,{text:url,width:180,height:180});document.head.appendChild(s)}
 function hostInit(){net='h';show('host');
@@ -370,4 +481,993 @@ function joinGame(){const c=$('#gc').value.trim().toUpperCase();net='g';
 {const k=new URLSearchParams(location.search).get('k');if(k){$('#gc').value=k;show('guest');joinGame()}}
 {const f=document.createElement('div');f.id='fl';for(let k=0;k<18;k++){const e=document.createElement('i'),s=24+Math.random()*50;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:-${Math.random()*20}s;opacity:${.4+Math.random()*.6}`;if(k%2)e.style.background='rgba(255,255,255,.07)';f.appendChild(e)}document.body.appendChild(f)}
 $('#ll').innerHTML=OPEN.map((o,i)=>`<button class="big card" onclick="learnStart(${i})"><b>${o.name}</b><small>${o.side=='w'?'⚪ Białe':'⚫ Czarne'} · ${o.desc}</small></button>`).join('');
+
+/* ================= KREATOR MODÓW ================= */
+let MOD=null,EDM=null,EP='N',EDB=0,VERR='',SCR=null;
+const U0={...U},BASE='KQRBNP',CUST='ACDEFGHIJLMOSTUVWXYZ';
+const SF=()=>(MOD&&MOD.start)||START;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cl=(v,a,b)=>Math.max(a,Math.min(b,parseInt(v)||0));
+const mk=(dx,dy,r,s=1)=>({dx,dy,r,m:'a',s,j:0});
+const pnm=k=>({K:'Król',Q:'Hetman',R:'Wieża',B:'Goniec',N:'Skoczek',P:'Pionek'}[k]||(MOD&&MOD.pieces[k]&&MOD.pieces[k].name)||k);
+const pkOf=m=>BASE+Object.keys(m.pieces).filter(k=>!BASE.includes(k)).sort().join('');
+const pkeys=()=>MOD?pkOf(MOD):BASE;
+function defMod(){return{v:1,name:'Mój mod',author:'',desc:'',start:START,script:'',rules:{castling:1,ep:1,dbl:1,promo:'QRBN'},pieces:{
+ K:{name:'Król',look:'K',glyph:'',mv:[mk(1,0,1),mk(1,1,1)]},Q:{name:'Hetman',look:'Q',glyph:'',mv:[mk(1,0,0),mk(1,1,0)]},
+ R:{name:'Wieża',look:'R',glyph:'',mv:[mk(1,0,0)]},B:{name:'Goniec',look:'B',glyph:'',mv:[mk(1,1,0)]},
+ N:{name:'Skoczek',look:'N',glyph:'',mv:[mk(1,2,1)]},P:{name:'Pionek',look:'P',glyph:'',mv:[]}}}}
+function buildU(m){for(const k of Object.keys(U))delete U[k];Object.assign(U,U0);if(!m)return;
+ for(const[k,q]of Object.entries(m.pieces)){
+  if(q.img)U[k]=`<svg viewBox="0 0 45 45"><circle class="po" cx="22.5" cy="22.5" r="21"/><image href="${q.img}" x="5" y="5" width="35" height="35" preserveAspectRatio="xMidYMid slice" style="clip-path:circle(50%) fill-box"/></svg>`;
+  else if(q.look!='G'&&BASE.includes(q.look))U[k]=U0[q.look];
+  else U[k]=`<svg viewBox="0 0 45 45"><circle class="po" cx="22.5" cy="22.5" r="18"/><text x="22.5" y="29.5" text-anchor="middle" font-size="19" style="fill:var(--dt);stroke:none">${esc(q.glyph||'?')}</text></svg>`}}
+function setMod(m){MOD=m;buildU(m);{const t=m&&m.theme;if(t){const r=document.documentElement.style;r.setProperty('--l',t.l);r.setProperty('--d',t.d)}else theme(ti)}SCR=null;try{SCR=m&&m.script&&m.script.trim()?csCompile(m.script,csKinds(m)):null}catch(e){SCR=null}}
+function toFen(b){let s='';for(let r=0;r<8;r++){let e=0;for(let f=0;f<8;f++){const p=b[r*8+f];if(!p)e++;else{if(e)s+=e;e=0;s+=p[0]=='w'?p[1]:p[1].toLowerCase()}}if(e)s+=e;if(r<7)s+='/'}return s}
+function startErr(sb,pcs){if(!/^[A-Za-z1-8\/]{1,120}$/.test(sb))return'Zły zapis pozycji startowej';
+ const rows=sb.split('/');if(rows.length!=8||rows.some(r=>[...r].reduce((a,c)=>a+(+c||1),0)!=8))return'Pozycja startowa musi mieć 8 rzędów po 8 pól';
+ const b=fen(sb);if(b.length!=64)return'Zła długość pozycji';
+ if(b.some(x=>x&&!pcs[x[1]]))return'Pozycja zawiera figurę, której nie ma w modzie';
+ if(b.filter(x=>x=='wK').length!=1||b.filter(x=>x=='bK').length!=1)return'Potrzeba dokładnie jednego króla każdego koloru';
+ if(b.some((x,i)=>x&&x[1]=='P'&&(i<8||i>55)))return'Pionki nie mogą stać na skrajnych rzędach';return''}
+/* walidacja + sanityzacja każdego importowanego/pobranego moda */
+function validMod(o){VERR='';try{
+ if(!o||typeof o!='object'||Array.isArray(o)){VERR='To nie jest mod';return null}
+ const nm=s=>String(s==null?'':s).slice(0,60),r=o.rules||{};
+ const m={v:1,name:nm(o.name)||'Mod',author:nm(o.author),desc:String(o.desc||'').slice(0,300),rules:{castling:+!!r.castling,ep:+!!r.ep,dbl:+!!r.dbl,promo:''},pieces:{}};
+ const ks=Object.keys(o.pieces||{});if(ks.length>26){VERR='Za dużo figur';return null}
+ for(const k of ks){if(!/^[A-Z]$/.test(k)||(!BASE.includes(k)&&!CUST.includes(k))){VERR='Zły symbol figury';return null}
+  const q=o.pieces[k]||{};
+  m.pieces[k]={name:nm(q.name)||k,look:(typeof q.look=='string'&&q.look.length==1&&BASE.includes(q.look))?q.look:'G',glyph:String(q.glyph||'').slice(0,2),tags:(Array.isArray(q.tags)?q.tags:[]).map(t=>String(t).trim().slice(0,24)).filter(Boolean).slice(0,8),img:(typeof q.img=='string'&&q.img.length<60000&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(q.img))?q.img:'',
+   mv:(Array.isArray(q.mv)?q.mv:[]).slice(0,24).map(v=>({dx:cl(v.dx,0,7),dy:cl(v.dy,-7,7),r:cl(v.r,0,7),m:['a','m','c'].includes(v.m)?v.m:'a',s:+!!v.s,j:+!!v.j}))}}
+ for(const k of BASE)if(!m.pieces[k]){VERR='Brakuje figury '+k;return null}
+ m.rules.promo=[...new Set(String(r.promo||'').toUpperCase())].filter(c=>m.pieces[c]&&c!='K'&&c!='P').join('');
+ m.start=String(o.start||START);const e=startErr(m.start,m.pieces);if(e){VERR=e;return null}
+ m.script=String(o.script||'').slice(0,20000);if(m.script.trim()){const e2=csCheck(m);if(e2){VERR=e2;return null}}
+ const hx=c=>typeof c=='string'&&/^#[0-9a-fA-F]{6}$/.test(c);if(o.theme&&hx(o.theme.l)&&hx(o.theme.d))m.theme={l:o.theme.l,d:o.theme.d};
+ return m}catch(e){VERR='Błąd danych';return null}}
+
+/* silnik reguł modów */
+function dirs(v){const a=v.dx,b=v.dy;if(!v.s)return[[a,b]];const o=[],add=(x,y)=>{if(!o.some(q=>q[0]==x&&q[1]==y))o.push([x,y])};
+ for(const[x,y]of[[a,b],[b,a]])for(const sx of[1,-1])for(const sy of[1,-1])add(x*sx,y*sy);return o}
+function pgen(b,i,t,ao,c,ep){const k=b[i][1],o=t=='w'?'b':'w',r=i>>3,f=i&7,out=[],d=t=='w'?1:-1,df=MOD.pieces[k],RL=MOD.rules;if(!df)return out;
+ if(k=='P'){const R=r-d;if(R<0||R>7)return out;const pr=R==(t=='w'?0:7);
+  const add=to=>{if(pr&&RL.promo)for(const q of RL.promo)out.push({f:i,t:to,pr:q});else out.push({f:i,t:to})};
+  if(!ao&&!b[R*8+f]){add(R*8+f);if(RL.dbl&&r==(t=='w'?6:1)&&!b[(R-d)*8+f])out.push({f:i,t:(R-d)*8+f,dp:1})}
+  for(const e of[-1,1]){const F=f+e;if(F<0||F>7)continue;const to=R*8+F;
+   if(ao)out.push({f:i,t:to});else if(b[to]&&b[to][0]==o)add(to);else if(RL.ep&&!b[to]&&to==ep)out.push({f:i,t:to,ep:1})}
+  return out}
+ for(const v of df.mv)for(const[x,y]of dirs(v)){
+  for(let n=1;!v.r||n<=v.r;n++){const R=r-y*d*n,F=f+x*n;if(R<0||R>7||F<0||F>7||(!x&&!y))break;const to=R*8+F,q=b[to];
+   if(ao){if(v.m!='m')out.push({f:i,t:to})}
+   else if(!q){if(v.m!='c')out.push({f:i,t:to})}
+   else if(q[0]==o&&v.m!='m')out.push({f:i,t:to});
+   if(q&&!v.j)break}}
+ if(SCR&&SCR.moves[k])out.push(...csMoves(b,i,t,ao,k));
+ if(k=='K'&&!ao&&RL.castling){const h=t=='w'?60:4;if(i==h&&!att(b,h,o)){const ks=t=='w'?'K':'k',qs=t=='w'?'Q':'q';
+  if(c.includes(ks)&&!b[h+1]&&!b[h+2]&&b[h+3]==t+'R'&&!att(b,h+1,o)&&!att(b,h+2,o))out.push({f:i,t:h+2,cs:1});
+  if(c.includes(qs)&&!b[h-1]&&!b[h-2]&&!b[h-3]&&b[h-4]==t+'R'&&!att(b,h-1,o)&&!att(b,h-2,o))out.push({f:i,t:h-2,cs:-1})}}
+ return out}
+function genMod(S){const out=[];for(let i=0;i<64;i++)if(S.b[i]&&S.b[i][0]==S.turn)out.push(...pgen(S.b,i,S.turn,0,S.c,S.ep));return(S.frz||S.prt)?out.filter(m=>!(S.frz&&S.frz[m.f])&&!(S.prt&&S.prt[m.t]&&S.b[m.t])):out}
+function attM(b,s,by){for(let i=0;i<64;i++)if(b[i]&&b[i][0]==by&&pgen(b,i,by,1).some(m=>m.t==s))return 1;return 0}
+
+/* biblioteka + konta (szyfrowanie lokalne: PBKDF2-SHA256 → AES-256-GCM) */
+let ACC=null,pubPeer=null;
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const TE=new TextEncoder(),TD=new TextDecoder();
+function b64(u){u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ceq=(a,b)=>{if(a.length!=b.length)return 0;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return!d};
+async function kdf(pw,salt,it=310000){const k=await crypto.subtle.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,512))}
+const aesKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function seal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,TE.encode(JSON.stringify(obj))))}
+async function unseal(key,s){const[a,c]=s.split('.');return JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(a)},key,ub(c))))}
+const US=()=>{try{return JSON.parse(LS('szU')||'{}')}catch(e){return{}}},SU=o=>LS('szU',JSON.stringify(o));
+const normE=s=>String(s||'').trim().toLowerCase();
+function libGet(){if(ACC)return ACC.data.mods;try{return(JSON.parse(LS('szG')||'[]')).map(x=>({...x,mod:validMod(x.mod)})).filter(x=>x.mod)}catch(e){return[]}}
+async function libSet(a){if(ACC){ACC.data.mods=a;const u=US();if(u[ACC.email]){u[ACC.email].data=await seal(ACC.key,ACC.data);SU(u)}}else LS('szG',JSON.stringify(a))}
+const addLib=v=>libSet([...libGet(),{id:rc()+rc(),mod:v,pub:0,ts:Date.now()}]);
+function accUI(){const a=$('#acc');
+ if(ACC)a.innerHTML=`<h1>👤 Konto</h1><div class="sec"><p>Zalogowano: <b>${esc(ACC.email)}</b></p><p>Twój kod wydawcy: <span class="code" style="font-size:1.6rem;padding:4px 14px">${esc(ACC.data.pub)}</span></p><p class="hint">Mody na koncie są szyfrowane (AES-256-GCM) kluczem wyprowadzonym z Twojego hasła. Hasła nigdzie się nie zapisuje.</p></div><button onclick="logout()">Wyloguj</button><button onclick="delAcc()">Usuń konto</button><br><button onclick="show('mods');mrender()">← Mody</button><button onclick="location.reload()">Menu</button>`;
+ else a.innerHTML=`<h1>👤 Konto</h1><div class="sec"><input id="ae1" class="inp" type="email" autocomplete="username" placeholder="E-mail lub Gmail"><br><input id="ap" class="inp" type="password" autocomplete="current-password" placeholder="Hasło (min. 10 znaków, litery i cyfra)"><br><button class="on" onclick="login()">Zaloguj</button><button onclick="register()">Utwórz konto</button><p class="hint" id="ae"></p></div><p class="hint">Konto jest przechowywane lokalnie w tej przeglądarce (strona nie ma serwera). Adres e-mail nie jest weryfikowany.</p><button onclick="location.reload()">← Menu</button>`}
+function afterLogin(){$('#mu').textContent='Zalogowany: '+ACC.email;servePub()}
+async function startSess(email,raw,data){const key=await aesKey(raw.slice(32));ACC={email,key,raw:raw.slice(32),data};try{sessionStorage.szS=JSON.stringify({e:email,k:b64(raw.slice(32))})}catch(e){}afterLogin()}
+async function register(){const m=$('#ae'),e=normE($('#ae1').value),pw=$('#ap').value;
+ if(!window.crypto||!crypto.subtle)return m.textContent='Przeglądarka nie obsługuje szyfrowania (wymagany https lub localhost).';
+ if(!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(e)||e.length>120)return m.textContent='Podaj poprawny e-mail';
+ if(pw.length<10||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))return m.textContent='Hasło: min. 10 znaków, litery i cyfra';
+ const u=US();if(u[e])return m.textContent='Konto o tym adresie już istnieje';
+ m.textContent='Tworzenie konta…';const salt=crypto.getRandomValues(new Uint8Array(16)),raw=await kdf(pw,salt),data={pub:rc(),mods:[]};
+ u[e]={salt:b64(salt),ver:b64(raw.slice(0,32)),data:await seal(await aesKey(raw.slice(32)),data),f:0,u:0};SU(u);
+ await startSess(e,raw,data);accUI()}
+async function login(){const m=$('#ae'),e=normE($('#ae1').value),pw=$('#ap').value;
+ if(!window.crypto||!crypto.subtle)return m.textContent='Przeglądarka nie obsługuje szyfrowania.';
+ const u=US(),x=u[e];if(x&&x.u>Date.now())return m.textContent='Zbyt wiele prób. Spróbuj za '+Math.ceil((x.u-Date.now())/60000)+' min.';
+ m.textContent='Logowanie…';const raw=await kdf(pw,x?ub(x.salt):new Uint8Array(16));
+ if(!x||!ceq(b64(raw.slice(0,32)),x.ver)){if(x){x.f=(x.f||0)+1;if(x.f>=5)x.u=Date.now()+Math.min(30000*2**(x.f-5),6*3600000);SU(u)}return m.textContent='Nieprawidłowy e-mail lub hasło'}
+ x.f=0;x.u=0;SU(u);let data;try{data=await unseal(await aesKey(raw.slice(32)),x.data)}catch(er){return m.textContent='Dane konta uszkodzone'}
+ await startSess(e,raw,data);accUI()}
+function logout(){ACC=null;try{sessionStorage.removeItem('szS')}catch(e){}if(pubPeer){pubPeer.destroy();pubPeer=null}$('#mu').textContent='Niezalogowany';accUI()}
+function delAcc(){if(!confirm('Usunąć konto i wszystkie jego mody z tej przeglądarki? Nie da się tego cofnąć.'))return;const u=US();delete u[ACC.email];SU(u);logout()}
+(async()=>{try{const s=JSON.parse(sessionStorage.szS||'null');if(!s)return;const x=US()[s.e];if(!x)return;const raw=ub(s.k),key=await aesKey(raw);ACC={email:s.e,key,raw,data:await unseal(key,x.data)};afterLogin()}catch(e){try{sessionStorage.removeItem('szS')}catch(_){}}})();
+
+/* publikowanie P2P: wydawca serwuje listę publicznych modów, gość klika „Pobierz” */
+function servePub(){if(!ACC||pubPeer||typeof Peer=='undefined')return;
+ try{pubPeer=new Peer('szmod-'+ACC.data.pub);
+  pubPeer.on('connection',c=>c.on('data',m=>{if(m&&m.t=='list'&&ACC)c.send({t:'list',mods:ACC.data.mods.filter(x=>x.pub).map(x=>x.mod)})}));
+  pubPeer.on('error',()=>{})}catch(e){}}
+function pubGet(code){code=String(code||'').trim().toUpperCase();const o=$('#pl');
+ if(!/^[A-Z]{6}$/.test(code))return o.innerHTML='<p class="hint">Kod ma 6 liter</p>';
+ if(typeof Peer=='undefined')return o.innerHTML='<p class="hint">'+noLib+'</p>';
+ o.innerHTML='<p class="hint">Łączenie…</p>';const p=new Peer();let done=0;
+ const fail=t=>{if(done)return;done=1;o.innerHTML='<p class="hint">'+t+'</p>';try{p.destroy()}catch(e){}};
+ setTimeout(()=>fail('Brak odpowiedzi — wydawca musi mieć otwartą stronę.'),12000);
+ p.on('error',e=>fail(e.type=='peer-unavailable'?'Nie znaleziono wydawcy (jest offline?)':'Błąd: '+esc(e.type)));
+ p.on('open',()=>{const c=p.connect('szmod-'+code,{serialization:'json'});c.on('open',()=>c.send({t:'list'}));
+  c.on('data',m=>{if(done||!m||m.t!='list')return;done=1;PUBL=(Array.isArray(m.mods)?m.mods:[]).slice(0,30).map(validMod).filter(Boolean);
+   o.innerHTML=PUBL.length?PUBL.map((x,i)=>`<div class="mrow"><b>${esc(x.name)}</b><span class="hint">${esc(x.author||'—')} · ${esc(x.desc)}</span><button class="sm on" onclick="pubDl(${i})">⬇ Pobierz</button></div>`).join(''):'<p class="hint">Ten wydawca nie ma publicznych modów.</p>';p.destroy()})})}
+let PUBL=[];
+async function pubDl(i){const v=validMod(PUBL[i]);if(!v)return;await addLib(v);mrender();$('#pl').insertAdjacentHTML('afterbegin','<p class="hint">✔ Zapisano „'+esc(v.name)+'” w Twojej bibliotece.</p>')}
+
+/* UI kreatora */
+function mrender(){$('#mst').textContent=ACC?'Zalogowany: '+ACC.email:'Gość — mody zapisują się tylko w tej przeglądarce (bez szyfrowania). Zaloguj się, by je szyfrować i publikować.';
+ const L=libGet();$('#ml').innerHTML=L.length?L.map((x,i)=>`<div class="mrow"><b>${esc(x.mod.name)}</b><span class="hint">${esc(x.mod.author||'—')} · ${Object.keys(x.mod.pieces).length} figur${x.pub?' · 🌐 publiczny':''}</span><div><button class="sm" onclick="modPlay(${i},0)">▶ Lokalnie</button><button class="sm" onclick="modPlay(${i},1)">🌐 Host</button><button class="sm" onclick="modEdit(${i})">✏ Edytuj</button><button class="sm" onclick="modExp(${i},0)">⬇ JSON</button><button class="sm" onclick="modExp(${i},1)">🔐 JSON</button><button class="sm" onclick="modLink(${i})">🔗 Link</button><button class="sm" onclick="modPub(${i})">${x.pub?'🔒 Ukryj':'🌐 Opublikuj'}</button><button class="sm" onclick="modDel(${i})">🗑</button></div></div>`).join(''):'<p class="hint">Brak modów. Utwórz nowy, zaimportuj lub pobierz cudzy.</p>'}
+function modPlay(i,h){const v=validMod(libGet()[i].mod);if(!v)return alert(VERR);setMod(v);if(h)hostInit();else startLocal()}
+async function modDel(i){if(!confirm('Usunąć ten mod z biblioteki?'))return;const L=libGet().slice();L.splice(i,1);await libSet(L);mrender()}
+async function modPub(i){if(!ACC)return alert('Aby opublikować mod, zaloguj się na konto.');const L=libGet().slice();L[i]={...L[i],pub:L[i].pub?0:1};await libSet(L);mrender();
+ if(L[i].pub){servePub();alert('Mod jest publiczny. Inni pobiorą go, wpisując Twój kod wydawcy: '+ACC.data.pub+'\nPamiętaj: muszą być połączeni z Tobą, więc Twoja strona musi być otwarta. Bez tego użyj opcji „🔗 Link”, który zawiera cały mod.')}}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=String(name).replace(/[^\w\-]+/g,'_')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600)}
+async function modExp(i,e){const m=libGet()[i].mod;let t;
+ if(e){const pw=prompt('Hasło do zaszyfrowania pliku (min. 8 znaków):');if(!pw||pw.length<8)return;const salt=crypto.getRandomValues(new Uint8Array(16)),k=await aesKey((await kdf(pw,salt,200000)).slice(0,32));t=JSON.stringify({szachyEnc:1,s:b64(salt),d:await seal(k,m)})}
+ else t=JSON.stringify(m,null,1);dl(m.name,t)}
+async function modLink(i){const m=libGet()[i].mod,u=location.href.split('#')[0].split('?')[0]+'#mod='+encodeURIComponent(b64(TE.encode(JSON.stringify(m))));
+ try{await navigator.clipboard.writeText(u);alert('Link skopiowany. Kto go otworzy, może jednym kliknięciem zapisać mod u siebie.')}catch(e){prompt('Skopiuj link:',u)}}
+async function modImport(t){try{if(!t||t.length>300000)return alert('Pusty lub za duży plik');let o=JSON.parse(t);
+ if(o&&o.szachyEnc){const pw=prompt('Plik jest zaszyfrowany. Podaj hasło:');if(!pw)return;try{o=await unseal(await aesKey((await kdf(pw,ub(o.s),200000)).slice(0,32)),o.d)}catch(e){return alert('Złe hasło lub uszkodzony plik')}}
+ const v=validMod(o);if(!v)return alert('Niepoprawny mod: '+VERR);await addLib(v);mrender();alert('Zaimportowano: '+v.name)}catch(e){alert('To nie jest poprawny JSON')}}
+function modFile(inp){const f=inp.files[0];inp.value='';if(!f||f.size>300000)return;f.text().then(modImport)}
+function modNew(){PVS=null;PVerr='';EDM={id:null,mod:defMod()};EP='N';medit()}
+function modEdit(i){PVS=null;PVerr='';const x=libGet()[i];EDM={id:x.id,mod:JSON.parse(JSON.stringify(x.mod))};EP='N';medit()}
+function medit(){const m=EDM.mod,ks=pkOf(m);if(!m.pieces[EP])EP='N';const q=m.pieces[EP];buildU(m);
+ const ck=(p,l)=>`<label><input type="checkbox" ${m.rules[p]?'checked':''} onchange="EDM.mod.rules.${p}=+this.checked"> ${l}</label>`;
+ $('#medit').innerHTML=`<h1>🛠 Edytor moda</h1>
+ <div class="sec"><h3>Informacje</h3><input class="inp" value="${esc(m.name)}" maxlength="60" placeholder="Nazwa" oninput="EDM.mod.name=this.value"><input class="inp" value="${esc(m.author)}" maxlength="60" placeholder="Autor" oninput="EDM.mod.author=this.value"><br><textarea maxlength="300" placeholder="Opis" style="font:inherit;letter-spacing:0;text-align:left;height:60px" oninput="EDM.mod.desc=this.value">${esc(m.desc)}</textarea></div>
+ <div class="sec"><h3>Zasady</h3>${ck('castling','Roszada')}${ck('ep','Bicie w przelocie')}${ck('dbl','Podwójny ruch pionka')}<br>Promocja pionka na: <input class="inp" style="width:130px" value="${esc(m.rules.promo)}" oninput="EDM.mod.rules.promo=this.value.toUpperCase().replace(/[^A-Z]/g,'')"> <span class="hint">litery figur, np. QRBN</span></div>
+ <div class="sec"><h3>Plansza</h3><label>Jasne pola <input type="color" value="${(m.theme||{l:'#eeeed2'}).l}" oninput="bTh('l',this.value)"></label><label>Ciemne pola <input type="color" value="${(m.theme||{d:'#769656'}).d}" oninput="bTh('d',this.value)"></label><button class="sm" onclick="EDM.mod.theme=null;medit()">Domyślne</button></div>
+ <div class="sec"><h3>Figury</h3><div>${[...ks].map(k=>`<button class="sm ${k==EP?'on':''}" onclick="EP='${k}';medit()"><span class="pv w">${U[k]||''}</span> ${esc(m.pieces[k].name)}</button>`).join('')}<button class="sm" onclick="addPiece()">➕ Nowa figura</button></div>
+ <div class="mrow"><label>Nazwa <input class="inp" value="${esc(q.name)}" maxlength="30" oninput="EDM.mod.pieces[EP].name=this.value"></label>
+ <label>Wygląd <select onchange="EDM.mod.pieces[EP].look=this.value;medit()">${[...BASE].map(c=>`<option value="${c}" ${q.look==c?'selected':''}>${esc(m.pieces[c].name)} (domyślny)</option>`).join('')}<option value="G" ${q.look=='G'?'selected':''}>Własny znak / emoji</option></select></label>
+ ${q.look=='G'?`<label>Znak <input class="inp s" maxlength="2" value="${esc(q.glyph)}" oninput="EDM.mod.pieces[EP].glyph=this.value"></label>`:''}
+ ${BASE.includes(EP)?'':'<button class="sm" onclick="delPiece()">🗑 Usuń figurę</button>'}</div>
+ <div class="mrow"><label>🏷 Tagi <input class="inp" style="width:210px" value="${esc((q.tags||[]).join(', '))}" placeholder="np. runner, boss" oninput="pTags(this.value)"></label><button class="sm" onclick="this.nextElementSibling.click()">🖼 Obrazek</button><input type="file" accept="image/*" hidden onchange="pImg(this)">${q.img?'<span class="pv w" style="width:34px;height:34px">'+U[EP]+'</span><button class="sm" onclick="pImgDel()">✖ Usuń obrazek</button>':''}<button class="sm" onclick="pDup()">⧉ Duplikuj figurę</button></div>
+ ${EP=='P'?'<p class="hint">Pionek: ruch do przodu, bicie po skosie. Zachowanie zmienisz w „Zasadach” (podwójny ruch, bicie w przelocie, promocja).</p>':`<p class="hint">dy &gt; 0 = do przodu. „Zasięg” 0 = bez limitu. „Symetrycznie” dodaje wszystkie odbicia (jak goniec/skoczek).</p>
+ ${q.mv.map((v,i)=>`<div class="mrow"><label>dx<input class="inp s" type="number" min="0" max="7" value="${v.dx}" onchange="mvs(${i},'dx',this.value)"></label><label>dy<input class="inp s" type="number" min="-7" max="7" value="${v.dy}" onchange="mvs(${i},'dy',this.value)"></label><label>zasięg<input class="inp s" type="number" min="0" max="7" value="${v.r}" onchange="mvs(${i},'r',this.value)"></label><select onchange="mvs(${i},'m',this.value)"><option value="a" ${v.m=='a'?'selected':''}>ruch + bicie</option><option value="m" ${v.m=='m'?'selected':''}>tylko ruch</option><option value="c" ${v.m=='c'?'selected':''}>tylko bicie</option></select><label><input type="checkbox" ${v.s?'checked':''} onchange="mvs(${i},'s',+this.checked)"> symetrycznie</label><label><input type="checkbox" ${v.j?'checked':''} onchange="mvs(${i},'j',+this.checked)"> przeskakuje</label><button class="sm" onclick="mvd(${i})">✖</button></div>`).join('')}
+ <div><button class="sm" onclick="mva(1,0,0)">+ jak wieża</button><button class="sm" onclick="mva(1,1,0)">+ jak goniec</button><button class="sm" onclick="mva(1,2,1)">+ jak skoczek</button><button class="sm" onclick="mva(1,0,1)">+ o 1 pole</button><button class="sm" onclick="mva(1,3,1)">+ wielki skoczek</button><button class="sm" onclick="mva(2,0,2)">+ skok o 2</button><button class="sm" onclick="mva(0,1,1,0)">+ krok do przodu</button><button class="sm" onclick="mva(0,0,0,0)">+ własny ruch</button></div>`}</div>
+ <div class="sec"><h3>⚙ Skrypt chess#</h3><p class="hint">Prosty język po angielsku (składnia jak w Pythonie): zdarzenia „when…”, tagi, zamrażanie, spawn, własne ruchy figur. Poniżej instrukcja i przykłady.</p><div class="csrow"><div class="csl"><textarea id="cs" spellcheck="false" onkeydown="csKey(event)" oninput="EDM.mod.script=this.value" style="font:13px/1.5 ui-monospace,Consolas,monospace;letter-spacing:0;text-align:left;height:280px;white-space:pre;overflow:auto">${esc(m.script||'')}</textarea></div><div class="pvw" id="pvw" style="${pvStyle()}">${pvHTML()}</div></div><div><button class="sm on" onclick="csCheckUI()">✔ Sprawdź skrypt</button><button class="sm" onclick="openDocs()">📖 Dokumentacja (nowa karta)</button> Przykłady: ${CSEX.map((x,i)=>`<button class="sm" onclick="csEx(${i})">${esc(x[0])}</button>`).join('')}</div><p id="csm" class="hint"></p><details><summary>📖 Instrukcja chess#</summary><div style="line-height:1.55;font-size:.92rem">${CSHELP}</div></details></div>
+ <div class="sec"><h3>Pozycja startowa</h3><input class="inp" style="width:100%;font-family:monospace" value="${esc(m.start)}" oninput="EDM.mod.start=this.value"><div><button class="sm" onclick="EDM.mod.start=START;medit()">Domyślna</button><button class="sm" onclick="modBoard()">Edytuj na planszy</button><button class="sm" onclick="mirStart()">↔ Lustro</button></div><p class="hint">Wielkie litery = białe, małe = czarne, cyfry = puste pola.</p></div>
+ <button class="on" onclick="modSaveGo()">💾 Zapisz</button><button onclick="modTest()">▶ Zapisz i zagraj</button><button onclick="buildU(null);show('mods');mrender()">Anuluj</button>`;show('medit')}
+function mvs(i,f,v){const x=EDM.mod.pieces[EP].mv[i];x[f]=f=='dx'?cl(v,0,7):f=='dy'?cl(v,-7,7):f=='r'?cl(v,0,7):f=='m'?(['a','m','c'].includes(v)?v:'a'):+!!v}
+function mvd(i){EDM.mod.pieces[EP].mv.splice(i,1);medit()}
+function mva(dx,dy,r,s=1){const q=EDM.mod.pieces[EP];if(q.mv.length>=24)return;q.mv.push(mk(dx,dy,r,s));medit()}
+function addPiece(){const m=EDM.mod,k=[...CUST].find(c=>!m.pieces[c]);if(!k)return alert('Osiągnięto limit figur');m.pieces[k]={name:'Nowa figura',look:'G',glyph:'★',mv:[mk(1,1,1)]};EP=k;medit()}
+function delPiece(){const m=EDM.mod;if(BASE.includes(EP))return;const k=EP;m.rules.promo=m.rules.promo.replace(k,'');
+ try{m.start=toFen(fen(m.start).map(x=>x&&x[1]==k?'':x))}catch(e){}delete m.pieces[k];EP='N';medit()}
+async function modSave(){const v=validMod(EDM.mod);if(!v)return alert('Nie można zapisać: '+VERR),0;
+ const L=libGet().slice(),i=EDM.id?L.findIndex(x=>x.id==EDM.id):-1;
+ if(i>=0)L[i]={...L[i],mod:v};else{EDM.id=rc()+rc();L.push({id:EDM.id,mod:v,pub:0,ts:Date.now()})}
+ await libSet(L);EDM.mod=JSON.parse(JSON.stringify(v));return v}
+async function modSaveGo(){const v=await modSave();if(v){buildU(null);show('mods');mrender()}}
+async function modTest(){const v=await modSave();if(v){setMod(v);startLocal()}}
+function modBoard(){const m=JSON.parse(JSON.stringify(EDM.mod));if(startErr(m.start,m.pieces))m.start=START;m.rules.promo=m.rules.promo||'';
+ setMod(m);net=0;EDB=1;S=fresh();S.ph='setup';sel=-1;pal='wP';show('game');render()}
+function boardSave(){const b=S.b;
+ if(b.filter(x=>x=='wK').length!=1||b.filter(x=>x=='bK').length!=1){note='Potrzeba dokładnie jednego białego i jednego czarnego króla';render();return}
+ if(b.some((x,i)=>x&&x[1]=='P'&&(i<8||i>55))){note='Pionki nie mogą stać na 1. i 8. linii';render();return}
+ EDM.mod.start=toFen(b);EDB=0;setMod(null);medit()}
+{const r0=render;render=function(){r0();if(MOD){const i=$('#info');i.textContent=(i.textContent?i.textContent+' · ':'')+'Mod: '+MOD.name}}}
+/* ================= chess# — skryptowy język modów (własny interpreter, bez eval) ================= */
+const CSF={w:'white',b:'black'},CSB={K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn'};
+const CS_RES=new Set('all every each any the a an nearest closest farthest random enemy enemies opposing friendly friend own allied piece pieces white black true false yes no none nothing and or not is in if elif else while repeat for when define moves return stop break continue set to by as remember at near within of with into from can only say print announce freeze protect unfreeze transform tag untag tagged has push right left forward backward back up down clone explode radius toggle clear mark unmark play sound pass tags marked destroy remove kill spawn create move teleport swap give skip declare add subtract increase decrease call times turn turns it me opponent side'.split(' '));
+const csErr=(m,ln)=>{const e=new Error(m);e.ln=ln;e.cs=1;return e};
+const csSan=s=>String(s).toLowerCase().replace(/[^a-z0-9À-ɏ]+/g,'_').replace(/^_+|_+$/g,'');
+function csKinds(m){const k={...{king:'K',queen:'Q',rook:'R',bishop:'B',knight:'N',pawn:'P'}};for(const[c,q]of Object.entries(m.pieces))if(!BASE.includes(c)){const n=csSan(q.name);if(n&&!k[n]&&!CS_RES.has(n))k[n]=c}return k}
+function csKind(x,K){if(K[x])return{k:K[x],pl:0};if(x.length>2&&x.endsWith('s')&&K[x.slice(0,-1)])return{k:K[x.slice(0,-1)],pl:1};if(x.endsWith('es')&&K[x.slice(0,-2)])return{k:K[x.slice(0,-2)],pl:1};return null}
+function csLex(s,ln){const t=[],R=/\s*(?:(\d+(?:\.\d+)?)|"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([A-Za-z_À-ɏ][\wÀ-ɏ]*)|(==|!=|<=|>=|\+=|-=|\*=|\/=|[-+*\/%<>=(),.:\[\]]))/y;let i=0;
+ while(i<s.length){R.lastIndex=i;const m=R.exec(s);if(!m){if(/^\s*$/.test(s.slice(i)))break;throw csErr('Unexpected character "'+s.slice(i).trim()[0]+'"',ln)}i=R.lastIndex;
+  if(m[1]!=null)t.push({k:'n',v:+m[1]});else if(m[2]!=null||m[3]!=null)t.push({k:'s',v:(m[2]!=null?m[2]:m[3]).replace(/\\(.)/g,'$1')});else if(m[4]!=null)t.push({k:'w',v:m[4],l:m[4].toLowerCase()});else t.push({k:'o',v:m[5]})}
+ return t}
+function csLines(src){const out=[];src.split('\n').forEach((raw,i)=>{let q='',cut=raw.length;for(let j=0;j<raw.length;j++){const c=raw[j];if(q){if(c=='\\')j++;else if(c==q)q=''}else if(c=='"'||c=="'")q=c;else if(c=='#'){cut=j;break}}
+ const line=raw.slice(0,cut).replace(/\s+$/,'');if(!line.trim())return;out.push({ind:line.match(/^[ \t]*/)[0].replace(/\t/g,'    ').length,ln:i+1,t:csLex(line.trim(),i+1)})});return out}
+
+/* ---------- parser ---------- */
+function csCompile(src,K){
+ if(src.length>20000)throw csErr('Script is too long (max 20000 characters)',0);
+ const L=csLines(src);if(L.length>800)throw csErr('Too many lines (max 800)',0);
+ const prog={init:[],ev:[],defs:{},moves:{}};let pos=0,LN=0;
+ const P=T=>{let i=0;const o={T,pk:()=>T[i],nx:()=>T[i++],more:()=>i<T.length,
+  isw:l=>!!T[i]&&T[i].k=='w'&&T[i].l==l,iso:v=>!!T[i]&&T[i].k=='o'&&T[i].v==v,
+  ew:l=>o.isw(l)?(i++,true):false,eo:v=>o.iso(v)?(i++,true):false,
+  xw:l=>{if(!o.ew(l))throw csErr('Expected "'+l+'"',LN)},xo:v=>{if(!o.eo(v))throw csErr('Expected "'+v+'"',LN)},
+  get i(){return i},set i(v){i=v}};return o};
+ const done=p=>{if(p.more())throw csErr('Unexpected "'+(p.pk().v)+'"',LN)};
+ const isSq=l=>/^[a-h][1-8]$/.test(l);
+ const nameOf=t=>{if(!t||t.k!='w'||CS_RES.has(t.l)||isSq(t.l)||K[t.l]||csKind(t.l,K)||t.l.startsWith('__')||t.l=='constructor'||t.l=='prototype')throw csErr('Invalid variable name'+(t?' "'+t.v+'"':''),LN);return t.l};
+ function fstr(s){if(!s.includes('{'))return{t:'lit',v:s};const parts=[],r=/\{([^{}]*)\}/g;let last=0,m;
+  while(m=r.exec(s)){if(m.index>last)parts.push({t:'lit',v:s.slice(last,m.index)});const q=P(csLex(m[1],LN)),e=ex(q);done(q);parts.push(e);last=r.lastIndex}
+  if(last<s.length)parts.push({t:'lit',v:s.slice(last)});return{t:'cat',parts}}
+ function ex(p){return orx(p)}
+ function orx(p){let a=andx(p);while(p.ew('or'))a={t:'or',a,b:andx(p)};return a}
+ function andx(p){let a=notx(p);while(p.ew('and'))a={t:'and',a,b:notx(p)};return a}
+ function notx(p){if(p.ew('not'))return{t:'not',a:notx(p)};return cmp(p)}
+ function cmp(p){let a=add(p);
+  for(;;){
+   if(p.isw('is')){p.nx();const neg=p.ew('not');const n=pred(p,a);a=neg?{t:'not',a:n}:n;continue}
+   if(p.isw('equals')){p.nx();a={t:'eq',a,b:add(p)};continue}
+   if(p.isw('in')){p.nx();a={t:'in',a,b:add(p)};continue}
+   if(p.isw('has')){p.nx();p.ew('the');p.ew('tag');a={t:'hastag',a,g:add(p)};continue}
+   const k=p.pk();
+   if(k&&k.k=='o'&&['==','!=','<','>','<=','>='].includes(k.v)){p.nx();a={t:'bin',o:k.v,a,b:add(p)};continue}
+   break}
+  return a}
+ function pred(p,a){const k=p.pk();
+  if(k&&k.k=='w'){const l=k.l;
+   if(l=='a'||l=='an'){p.nx();const w=p.pk();const kd=w&&w.k=='w'?csKind(w.l,K):null;if(!kd)throw csErr('Unknown piece type after "is a"',LN);p.nx();return{t:'isk',a,k:kd.k}}
+   if(l=='enemy'||l=='opposing'){p.nx();return{t:'rel',a,r:'e'}}
+   if(l=='friendly'||l=='friend'||l=='own'||l=='allied'){p.nx();return{t:'rel',a,r:'f'}}
+   if(l=='tagged'){p.nx();return{t:'hastag',a,g:add(p)}}
+   if(l=='marked'){p.nx();return{t:'hasmark',a,g:add(p)}}
+   if(['frozen','protected','empty'].includes(l)){p.nx();return{t:'st',a,s:l}}
+   if(l=='even'||l=='odd'){p.nx();return{t:'par',a,odd:l=='odd'}}
+   if((l=='greater'||l=='less'||l=='more')){p.nx();p.xw('than');return{t:'bin',o:l=='less'?'<':'>',a,b:add(p)}}
+   if(l=='at'){p.nx();if(p.ew('least'))return{t:'bin',o:'>=',a,b:add(p)};p.xw('most');return{t:'bin',o:'<=',a,b:add(p)}}
+   if(l=='between'){p.nx();const lo=add(p);p.xw('and');const hi=add(p);return{t:'btw',a,lo,hi}}
+   if(l=='in'){p.nx();return{t:'in',a,b:add(p)}}}
+  return{t:'eq',a,b:add(p)}}
+ function add(p){let a=mul(p);for(;;){const k=p.pk();if(k&&k.k=='o'&&(k.v=='+'||k.v=='-')){p.nx();a={t:'bin',o:k.v,a,b:mul(p)}}else if(k&&k.k=='w'&&(k.l=='plus'||k.l=='minus')){p.nx();a={t:'bin',o:k.l=='plus'?'+':'-',a,b:mul(p)}}else break}return a}
+ function mul(p){let a=un(p);for(;;){const k=p.pk();if(k&&k.k=='o'&&(k.v=='*'||k.v=='/'||k.v=='%')){p.nx();a={t:'bin',o:k.v,a,b:un(p)}}else break}return a}
+ function un(p){if(p.eo('-'))return{t:'neg',a:un(p)};return post(p)}
+ function post(p){let a=prim(p);while(p.eo('.')){const k=p.nx();if(!k||k.k!='w')throw csErr('Expected a property name after "."',LN);a={t:'prop',o:a,n:k.l}}return a}
+ function noun(p){const s=p.i;let det=null,col=null,rel=null,pick=null,plural=0,kind=null,got=0,base=0;
+  const w=()=>{const t=p.pk();return t&&t.k=='w'?t.l:null};
+  if(['all','every','each','any'].includes(w())){det=w();p.nx();if(det=='all'||det=='every')plural=1}else if(['the','a','an'].includes(w())){det=w();p.nx()}
+  for(;;){const x=w();
+   if(x=='white'||x=='black'){col=x[0];p.nx()}
+   else if(x=='enemy'||x=='enemies'||x=='opposing'){rel='e';p.nx()}
+   else if(x=='friendly'||x=='friend'||x=='own'||x=='allied'){rel='f';p.nx()}
+   else if(x=='nearest'||x=='closest'||x=='farthest'||x=='random'){pick=x=='closest'?'nearest':x;p.nx()}
+   else break}
+  const x=w();
+  if(x){if(x=='piece'||x=='pieces'){plural=plural||(x=='pieces'?1:0);got=1;base=x=='piece';p.nx()}
+   else{const kd=csKind(x,K);if(kd){kind=kd.k;plural=plural||kd.pl;got=1;p.nx()}}}
+  if(!got){p.i=s;return null}
+  let at=null,near=null,within=null,tg=null,rk=null,fl=null;
+  for(;;){if(p.ew('tagged'))tg=un(p);else if(p.ew('at'))at=un(p);else if(p.ew('near'))near=un(p);else if(p.ew('within')){within=un(p);if(p.ew('of'))near=un(p)}
+   else if(p.isw('on')&&p.T[p.i+1]&&p.T[p.i+1].k=='w'&&(p.T[p.i+1].l=='rank'||p.T[p.i+1].l=='file')){p.nx();const wd=p.nx().l;if(wd=='rank')rk=un(p);else{const t=p.pk();if(t&&t.k=='w'&&/^[a-h]$/.test(t.l)){p.nx();fl={t:'lit',v:t.l}}else fl=un(p)}}
+   else if(p.ew('adjacent')){p.ew('to');near=un(p);within={t:'lit',v:1}}else break}
+  const bare=!det&&!col&&!rel&&!pick&&!at&&!near&&!within&&!tg&&!rk&&!fl;
+  if(bare&&base){p.i=s;return null}
+  if(bare&&kind&&!plural)return{t:'kind',k:kind};
+  return{t:'q',col,rel,pick,plural,kind,at,near,within,tg,rk,fl}}
+ const NOUNW=new Set('all every each any the a an nearest closest farthest random enemy enemies opposing friendly friend own allied piece pieces white black'.split(' '));
+ function prim(p){const k=p.nx();if(!k)throw csErr('The line ended too early',LN);
+  if(k.k=='n')return{t:'lit',v:k.v};
+  if(k.k=='s')return fstr(k.v);
+  if(k.k=='o'){if(k.v=='('){const e=ex(p);p.xo(')');return e}
+   if(k.v=='['){const a=[];if(!p.iso(']'))do{a.push(ex(p))}while(p.eo(','));p.xo(']');return{t:'list',a}}
+   throw csErr('Unexpected "'+k.v+'"',LN)}
+  const l=k.l;
+  if(p.iso('(')&&!isSq(l)){p.nx();const a=[];if(!p.iso(')'))do{a.push(ex(p))}while(p.eo(','));p.xo(')');return{t:'call',n:l,a}}
+  if(l=='true'||l=='yes')return{t:'lit',v:true};if(l=='false'||l=='no')return{t:'lit',v:false};
+  if(l=='none'||l=='nothing')return{t:'lit',v:null};
+  if((l=='count'||l=='number')&&p.isw('of')){p.nx();return{t:'call',n:'count',a:[un(p)]}}
+  if(l=='distance'&&p.isw('between')){p.nx();const a=add(p);p.xw('and');return{t:'call',n:'distance',a:[a,add(p)]}}
+  if(NOUNW.has(l)||csKind(l,K)){p.i--;const n=noun(p);if(n)return n;p.nx()}
+  if(l=='white')return{t:'lit',v:'white'};if(l=='black')return{t:'lit',v:'black'};
+  if(isSq(l))return{t:'sq',v:(8-(+l[1]))*8+(l.charCodeAt(0)-97)};
+  return{t:'var',n:l}}
+ /* zdarzenia */
+ function evSpec(T){if(T[0]&&T[0].k=='w'&&T[0].l=='every'&&T[1]&&T[1].k=='n')return{ev:'every',n:Math.max(1,Math.floor(T[1].v))};let tg=null;const ti=T.findIndex(t=>t.k=='w'&&t.l=='tagged');if(ti>=0){if(!T[ti+1]||T[ti+1].k!='s')throw csErr('Use: tagged "name"',LN);tg=T[ti+1].v;T=T.filter((_,j)=>j!=ti&&j!=ti+1)}
+  const ws=T.filter(t=>t.k=='w').map(t=>t.l).filter(x=>!['a','an','the','any','every','piece','is'].includes(x));
+  const last=ws[ws.length-1],prev=ws[ws.length-2];
+  if(ws.join(' ')=='game starts'||ws.join(' ')=='game begins')return{ev:'start'};
+  if(prev=='turn'&&(last=='starts'||last=='begins'))return{ev:'turnstart'};
+  if(prev=='move'&&(last=='starts'||last=='begins'))return{ev:'movestart'};
+  if(prev=='move'&&last=='ends')return{ev:'moveend'};
+  if(prev=='turn'&&last=='ends')return{ev:'turnend'};
+  const V={moves:'move',captures:'capture',promotes:'promote',captured:'captured',selected:'select'};
+  if(last=='happens'){const H={check:'check',castling:'castle',castle:'castle','en passant':'enpassant','double move':'dmove',checkmate:'mate',stalemate:'stalemate'}[ws.slice(0,-1).join(' ')];if(H)return{ev:H}}
+  let ev=V[last],w2=ws.slice(0,-1);
+  if(last=='clicked'&&prev=='right'){ev='rclick';w2=ws.slice(0,-2);if(w2.includes('square'))return{ev:'sqclick'}}
+  if(last=='clicked'&&(prev=='double'||prev=='middle')){ev=prev=='double'?'dclick':'mclick';w2=ws.slice(0,-2)}
+  if(!ev)throw csErr('Unknown event. Use: moves, captures, is captured, promotes, is selected, is right-clicked, is double-clicked, is middle-clicked, check happens, checkmate happens, stalemate happens, double move happens, castling happens, en passant happens, every N turns, a turn starts/ends (full round), a move starts/ends, the game starts',LN);
+  let col=null,kind=null;for(const x of w2){if(x=='white'||x=='black')col=x[0];else{const kd=csKind(x,K);if(!kd)throw csErr('Unknown piece type "'+x+'"',LN);kind=kd.k}}
+  return{ev,col,kind,tag:tg}}
+ function hdr(T){const l=T[T.length-1];if(!l||l.k!='o'||l.v!=':')throw csErr('This line must end with ":"',LN);T.pop()}
+ function sub(ind){if(pos>=L.length||L[pos].ind<=ind)throw csErr('Expected an indented block after this line',LN);return block(L[pos].ind,0)}
+ function block(ind,top){const out=[];while(pos<L.length&&L[pos].ind==ind){const s=stmt(ind,top);if(s)out.push(s)}
+  if(pos<L.length&&L[pos].ind>ind)throw csErr('Unexpected indentation',L[pos].ln);return out}
+ const kindW=p=>{const t=p.nx();const kd=t&&t.k=='w'?csKind(t.l,K):null;if(!kd)throw csErr('Unknown piece type'+(t?' "'+t.v+'"':''),LN);return kd.k};
+ function stmt(ind,top){const line=L[pos++];LN=line.ln;const T=line.t,p=P(T),f=T[0],w=f.k=='w'?f.l:'',ln=LN;
+  const N=o=>(o.ln=ln,o);
+  const ev1=()=>{const e=ex(p);return e};
+  if(w=='when'){if(!top)throw csErr('"when" must be at the top level',ln);hdr(T);p.nx();const sp=evSpec(T.slice(1));p.i=T.length;prog.ev.push({...sp,body:sub(ind),ln});return null}
+  if(w=='define'){if(!top)throw csErr('"define" must be at the top level',ln);hdr(T);p.nx();const n=nameOf(p.nx()),ps=[];
+   if(p.eo('(')){if(!p.iso(')'))do{ps.push(nameOf(p.nx()))}while(p.eo(','));p.xo(')')}else if(p.ew('with')){do{ps.push(nameOf(p.nx()))}while(p.eo(',')||p.ew('and'))}
+   done(p);prog.defs[n]={params:ps,body:sub(ind)};return null}
+  if(w=='moves'&&T[1]&&T[1].l=='for'){if(!top)throw csErr('"moves for" must be at the top level',ln);hdr(T);p.nx();p.nx();const kk=kindW(p);done(p);prog.moves[kk]=(prog.moves[kk]||[]).concat(sub(ind));return null}
+  if(w=='if'||w=='unless'){hdr(T);p.nx();const br=[{c:w=='unless'?{t:'not',a:ev1()}:ev1()}];done(p);br[0].b=sub(ind);let el=null;
+   while(pos<L.length&&L[pos].ind==ind&&L[pos].t[0].k=='w'&&(L[pos].t[0].l=='elif'||L[pos].t[0].l=='else')){const l2=L[pos++];LN=l2.ln;const T2=l2.t,p2=P(T2);hdr(T2);const kw=p2.nx().l;
+    if(kw=='elif'){const c=ex(p2);done(p2);br.push({c,b:sub(ind)})}else{done(p2);el=sub(ind);break}}
+   return N({t:'if',br,el})}
+  if(w=='while'){hdr(T);p.nx();const c=ev1();done(p);return N({t:'while',c,b:sub(ind)})}
+  if(w=='until'){hdr(T);p.nx();const c=ev1();done(p);return N({t:'while',c:{t:'not',a:c},b:sub(ind)})}
+  if(w=='repeat'){hdr(T);p.nx();const n=ev1();p.ew('times')||p.ew('time');done(p);return N({t:'rep',n,b:sub(ind)})}
+  if(w=='for'){hdr(T);p.nx();p.ew('each');let v='it';const a=p.pk(),b=T[p.i+1];
+   if(a&&a.k=='w'&&b&&b.k=='w'&&b.l=='in'&&!NOUNW.has(a.l)&&!csKind(a.l,K)){v=nameOf(p.nx());p.nx()}
+   const e=ev1();if(e.t=='q')e.plural=1;done(p);return N({t:'for',v,e,b:sub(ind)})}
+  if(w=='set'){p.nx();const n=nameOf(p.nx());p.xw('to');const e=ev1();done(p);return N({t:'set',n,e})}
+  if(w=='remember'){p.nx();const n=nameOf(p.nx());p.xw('as');const e=ev1();done(p);return N({t:'rem',n,e})}
+  if(w=='add'||w=='increase'||w=='subtract'||w=='decrease'){p.nx();let n,e;
+   if(w=='add'){e=ev1();p.xw('to');n=nameOf(p.nx())}else if(w=='subtract'){e=ev1();p.xw('from');n=nameOf(p.nx())}else{n=nameOf(p.nx());p.xw('by');e=ev1()}
+   done(p);return N({t:'aug',n,o:(w=='add'||w=='increase')?'+':'-',e})}
+  if(w=='multiply'||w=='divide'){p.nx();const n=nameOf(p.nx());p.xw('by');const e=ev1();done(p);return N({t:'aug',n,o:w=='multiply'?'*':'/',e})}
+  if(w=='forget'){p.nx();const n=nameOf(p.nx());done(p);return N({t:'forget',n})}
+  if(w=='return'){p.nx();const e=p.more()?ev1():null;done(p);return N({t:'ret',e})}
+  if(w=='stop'||w=='break'||w=='continue'){p.nx();done(p);return N({t:w})}
+  if(w=='say'||w=='announce'||w=='print'){p.nx();const e=ev1();done(p);return N({t:'say',e})}
+  if(w=='freeze'||w=='protect'){p.nx();const e=ev1();let n={t:'lit',v:2},fv=0;
+   if(p.ew('for')){if(p.ew('ever')||p.ew('forever'))fv=1;else{n=ev1();p.ew('turns')||p.ew('turn')||p.ew('moves')||p.ew('move')}}else if(p.ew('forever'))fv=1;
+   done(p);return N({t:w=='freeze'?'frz':'prt',e,n,f:fv})}
+  if(w=='unfreeze'){p.nx();const e=ev1();done(p);return N({t:'unf',e})}
+  if(w=='tag'||w=='untag'){p.nx();const e=ev1();p.ew('as')||p.ew('with')||p.ew('from');const g=ev1();done(p);return N({t:w,e,g})}
+  if(w=='push'){p.nx();const e=ev1();const d=p.nx();let tw=null,rot=null;const DD=['right','left','forward','backward','back','up','down','upleft','upright','downleft','downright','forwardleft','forwardright','backleft','backright','toward','towards','away'];
+   if(!d||d.k!='w'||!DD.includes(d.l))throw csErr('Use: push X up/down/left/right/forward/backward/upleft/upright/downleft/downright/forwardleft/forwardright/backleft/backright/toward Y/away from Y [rotated 90] [N]',ln);
+   let dl=d.l=='towards'?'toward':d.l;if(dl=='toward'||dl=='away'){if(dl=='away')p.ew('from');tw=un(p)}
+   if(p.ew('rotated')||p.ew('rotate')){p.ew('by');rot=un(p)}
+   p.ew('by');const n=p.more()?ev1():{t:'lit',v:1};done(p);return N({t:'push',e,d:dl,n,tw,rot})}
+  if(w=='unprotect'){p.nx();const e=ev1();done(p);return N({t:'unp',e})}
+  if(w=='convert'||w=='recolor'){p.nx();const e=ev1();p.xw('to');const cw=p.nx(),c={white:'w',black:'b',enemy:'e',friendly:'f',my:'f',own:'f'}[cw&&cw.l];if(!c)throw csErr('Use: convert X to white/black/enemy/friendly',ln);done(p);return N({t:'cnv',e,c})}
+  if(w=='shuffle'){p.nx();const e=ev1();done(p);return N({t:'shf',e})}
+  if(w=='toggle'){p.nx();const e=ev1();p.ew('tag');const g=ev1();done(p);return N({t:'toggle',e,g})}
+  if(w=='copy'){p.nx();p.ew('tags');p.ew('of')||p.ew('from');const a=ev1();p.xw('to');const b=ev1();done(p);return N({t:'cpt',a,b})}
+  if(w=='rename'){p.nx();p.ew('tag');const g1=ev1();p.xw('to');const g2=ev1();let e=null;if(p.ew('on')||p.ew('for')||p.ew('of'))e=ev1();done(p);return N({t:'rnt',g1,g2,e})}
+  if(w=='clear'){p.nx();if(p.ew('marks')){done(p);return N({t:'clm'})}p.ew('tags');p.ew('of');const e=ev1();done(p);return N({t:'clr',e})}
+  if(w=='mark'||w=='unmark'){p.nx();const e=ev1();p.ew('as')||p.ew('with')||p.ew('from');const g=ev1();done(p);return N({t:w,e,g})}
+  if(w=='play'){p.nx();p.xw('sound');const e=ev1();done(p);return N({t:'snd',e})}
+  if(w=='pass'){p.nx();p.ew('the');p.xw('turn');done(p);return N({t:'pass'})}
+  if(w=='clone'){p.nx();const e=ev1();p.xw('to');const d=ev1();done(p);return N({t:'cln',e,d})}
+  if(w=='explode'){p.nx();const e=ev1();let r={t:'lit',v:1};if(p.ew('radius'))r=ev1();done(p);return N({t:'exp',e,r})}
+  if(w=='transform'||w=='turn'||w=='promote'){p.nx();const e=ev1();if(!p.ew('into'))p.xw('to');const kk=kindW(p);done(p);return N({t:'tr',e,k:kk})}
+  if(w=='destroy'||w=='remove'||w=='kill'||w=='capture'){p.nx();const e=ev1();done(p);return N({t:'kill',e})}
+  if(w=='spawn'||w=='create'){p.nx();p.ew('a')||p.ew('an');let c=null;const cw=p.pk();
+   if(cw&&cw.k=='w'&&['white','black','enemy','friendly','my','own'].includes(cw.l)){c=cw.l=='white'?'w':cw.l=='black'?'b':cw.l=='enemy'?'e':'f';p.nx()}
+   const kk=kindW(p);p.xw('at');const at=ev1();done(p);return N({t:'spawn',c,k:kk,at})}
+  if(w=='move'||w=='teleport'){p.nx();const e=ev1();p.xw('to');const d=ev1();done(p);return N({t:'mv',e,d})}
+  if(w=='swap'){p.nx();const a=ev1();if(!p.ew('with'))p.xw('and');const b=ev1();done(p);return N({t:'swp',a,b})}
+  if(w=='give'){p.nx();const e=ev1();p.xw('another');p.ew('move')||p.ew('turn');done(p);return N({t:'xt',e})}
+  if(w=='skip'){p.nx();p.ew('the');p.ew('next');p.xw('turn');p.ew('of');const e=ev1();done(p);return N({t:'skp',e})}
+  if(w=='declare'){p.nx();if(p.ew('a')||p.ew('an')){p.xw('draw');done(p);return N({t:'end',d:1})}const e=ev1();p.ew('the');p.ew('winner');done(p);return N({t:'end',e})}
+  const likeP=m=>{p.nx();const kk=kindW(p);let up=null;if(p.ew('up')){p.xw('to');up=ev1()}done(p);return N({t:'like',m,k:kk,up})};
+  if(w=='cannot'){p.nx();p.ew('move');p.ew('to');const e=ev1();done(p);return N({t:'nomv',e})}
+  if(w=='restrict'){p.nx();p.ew('moves')||p.ew('move');p.ew('to');const e=ev1();done(p);return N({t:'rstr',e})}
+  if(w=='can'){p.nx();const only=p.ew('only');const v=p.nx();let m='a';
+   if(v&&v.l=='move'){m=only?'m':'a';if(p.isw('like'))return likeP(m);p.ew('to')}else if(v&&v.l=='capture'){m='c';if(p.isw('like'))return likeP(m);p.ew('at')||p.ew('on')}else throw csErr('Use "can move to ..." or "can only capture ..."',ln);
+   const e=ev1();done(p);return N({t:'can',m,e})}
+  if(w=='call'){p.nx();const e=ev1();done(p);return N({t:'ex',e})}
+  if(f.k=='w'&&T[1]&&T[1].k=='o'&&['=','+=','-=','*=','/='].includes(T[1].v)){const n=nameOf(p.nx()),o=p.nx().v,e=ev1();done(p);return N(o=='='?{t:'set',n,e}:{t:'aug',n,o:o[0],e})}
+  if(f.k=='w'&&T[1]&&T[1].k=='o'&&T[1].v=='('){const e=ev1();done(p);return N({t:'ex',e})}
+  throw csErr('I do not understand "'+(f.v!==undefined?f.v:'?')+'". Statements start with: set, if, for each, say, tag, push, clone, explode, freeze, transform, spawn, destroy, move, ...',ln)}
+ const top=block(L.length?L[0].ind:0,1);if(pos<L.length)throw csErr('Inconsistent indentation',L[pos].ln);
+ prog.init=top;return prog}
+function csCheck(m){try{csCompile(m.script,csKinds(m));return''}catch(e){return e.cs?'Błąd skryptu (linia '+e.ln+'): '+e.message:'Błąd skryptu'}}
+
+/* ---------- wartości i wykonanie ---------- */
+const csSqn=i=>'abcdefgh'[i&7]+(8-(i>>3));
+const csKN=k=>CSB[k]||(MOD&&MOD.pieces[k]?csSan(MOD.pieces[k].name):k);
+const csPc=(b,i)=>({p:i,k:b[i][1],c:b[i][0]});
+const csDist=(a,b)=>Math.max(Math.abs((a&7)-(b&7)),Math.abs((a>>3)-(b>>3)));
+const csTruthy=v=>v!=null&&v!==false&&v!==0&&v!==''&&!(Array.isArray(v)&&!v.length);
+function csStr(v){if(v==null)return'nothing';if(v===true)return'yes';if(v===false)return'no';if(Array.isArray(v))return v.map(csStr).join(', ');
+ if(typeof v=='object'){if(v.p!==undefined)return CSF[v.c]+' '+csKN(v.k)+' on '+csSqn(v.p);if(v.s!==undefined)return csSqn(v.s);if(v.k!==undefined)return csKN(v.k)}return String(v)}
+function csNum(v,ln){if(typeof v!='number'||!isFinite(v))throw csErr('Expected a number but got "'+csStr(v)+'"',ln);return v}
+function csEq(a,b){if(a&&b&&typeof a=='object'&&typeof b=='object'){
+  if(a.p!==undefined&&b.p!==undefined)return a.p===b.p;if(a.s!==undefined&&b.s!==undefined)return a.s===b.s;
+  if(a.p!==undefined&&b.p===undefined&&b.s===undefined&&b.k!==undefined)return a.k===b.k;
+  if(b.p!==undefined&&a.p===undefined&&a.s===undefined&&a.k!==undefined)return a.k===b.k;
+  if(a.k!==undefined&&b.k!==undefined&&a.p===undefined&&b.p===undefined)return a.k===b.k;
+  return JSON.stringify(a)==JSON.stringify(b)}return a===b}
+const csHop=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const csMe=env=>env.loc.me=='black'?'b':'w';
+const csSi=(v,ln)=>{if(v&&typeof v=='object'){if(v.p!==undefined)return v.p;if(v.s!==undefined)return v.s}throw csErr('Expected a square or a piece',ln)};
+function csVget(env,n){if(csHop(env.loc,n))return env.loc[n];const g=env.ctx.S.sv;if(g&&csHop(g,n))return g[n];throw csErr('"'+n+'" is not defined (create it first with: set '+n+' to ...)',env.ln)}
+function csVset(env,n,v){if(csHop(env.loc,n)||env.ctx.ro){env.loc[n]=v;return}if(!env.ctx.S.sv)env.ctx.S.sv={};env.ctx.S.sv[n]=v}
+function csCtx(max){return{S,steps:0,max,ro:0,depth:0}}
+function csTg(v,env){const b=env.ctx.S.b,a=Array.isArray(v)?v:[v],o=[];for(const x of a){if(x==null||typeof x!='object'||x.dead)continue;const i=x.p!==undefined?x.p:x.s!==undefined?x.s:-1;if(i>=0&&b[i])o.push(csPc(b,i))}return o}
+function csProp(v,n,env){const S=env.ctx.S;
+ if(v&&typeof v=='object'&&!Array.isArray(v)){
+  if(v.p!==undefined){const i=v.p;switch(n){case'kind':return{k:v.k};case'color':return CSF[v.c];case'square':return{s:i};case'file':return'abcdefgh'[i&7];case'rank':return 8-(i>>3);case'x':return i&7;case'y':return 7-(i>>3);case'name':return csKN(v.k);
+   case'frozen':return!!(S.frz&&S.frz[i]);case'protected':return!!(S.prt&&S.prt[i]);case'owner':return CSF[v.c];case'tags':return[...(v.tgs||(S.tg&&S.tg[i])||[])]}}
+  else if(v.s!==undefined){const i=v.s;switch(n){case'file':return'abcdefgh'[i&7];case'rank':return 8-(i>>3);case'x':return i&7;case'y':return 7-(i>>3);case'name':return csSqn(i);case'empty':return!S.b[i];case'piece':return S.b[i]?csPc(S.b,i):null;case'marks':return[...((S.mk||{})[i]||[])]}}
+  else if(v.k!==undefined&&n=='name')return csKN(v.k)}
+ if(Array.isArray(v)&&(n=='length'||n=='count'))return v.length;
+ if(typeof v=='string'&&n=='length')return v.length;
+ throw csErr('Cannot read ".'+n+'" of "'+csStr(v)+'"',env.ln)}
+function csQuery(q,env){const S=env.ctx.S,b=S.b,mec=csMe(env),tg=q.tg?csStr(csEv(q.tg,env)):null,rkv=q.rk?csNum(csEv(q.rk,env),env.ln):null,flv=q.fl?csStr(csEv(q.fl,env)).toLowerCase():null;
+ if(q.at){const s=csEv(q.at,env);if(!s||s.s===undefined)return null;return b[s.s]?csPc(b,s.s):null}
+ const ref=env.loc.piece&&typeof env.loc.piece=='object'?env.loc.piece:null,near=q.near?csEv(q.near,env):null;
+ const rs=near?csSi(near,env.ln):(ref?ref.p:null);let out=[];
+ for(let i=0;i<64;i++){const x=b[i];if(!x)continue;
+  if(rkv!=null&&8-(i>>3)!=rkv)continue;if(flv!=null&&'abcdefgh'[i&7]!=flv)continue;
+  if(tg!=null&&!((S.tg&&S.tg[i])||[]).includes(tg))continue;if(q.col&&x[0]!=q.col)continue;if(q.rel=='e'&&x[0]==mec)continue;if(q.rel=='f'&&x[0]!=mec)continue;if(q.kind&&x[1]!=q.kind)continue;
+  if(rs!=null&&i==rs&&(q.pick||q.rel=='f'||q.within))continue;
+  if(q.within){const w=csNum(csEv(q.within,env),env.ln);if(rs==null||csDist(i,rs)>w)continue}
+  out.push(csPc(b,i))}
+ if(q.pick){if(!out.length)return null;if(q.pick=='random')return out[Math.random()*out.length|0];
+  if(rs!=null){const d=x=>csDist(x.p,rs)*100+((x.p&7)-(rs&7))**2+((x.p>>3)-(rs>>3))**2;out.sort((a,c)=>q.pick=='nearest'?d(a)-d(c):d(c)-d(a))}
+  return out[0]}
+ return q.plural?out:(out[0]||null)}
+function csBin(o,a,b,env){const ln=env.ln;
+ if(o=='+'){if(typeof a=='string'||typeof b=='string')return csStr(a)+csStr(b);if(Array.isArray(a)&&Array.isArray(b))return a.concat(b);return csNum(a,ln)+csNum(b,ln)}
+ if(o=='=='||o=='!=')return(o=='==')==csEq(a,b);
+ if(o=='<'||o=='>'||o=='<='||o=='>='){if(typeof a=='string'&&typeof b=='string'){}else{csNum(a,ln);csNum(b,ln)}return o=='<'?a<b:o=='>'?a>b:o=='<='?a<=b:a>=b}
+ csNum(a,ln);csNum(b,ln);if(o=='-')return a-b;if(o=='*')return a*b;if((o=='/'||o=='%')&&b==0)throw csErr('Division by zero',ln);return o=='/'?a/b:a%b}
+function csRel(env,i,dx,dy){const c=env.loc.piece&&env.loc.piece.c||csMe(env),x=(i&7)+dx,y=(7-(i>>3))+dy*(c=='w'?1:-1);return(x<0||x>7||y<0||y>7)?-1:(7-y)*8+x}
+const csL=v=>Array.isArray(v)?v:v==null?[]:[v];
+const csK=v=>{if(v&&typeof v=='object')return v.k!==undefined?v.k:null;const kd=csKind(csSan(csStr(v)),csKinds(MOD||{pieces:{}}));return kd?kd.k:null};
+function csCall(n,env){const ln=env.ln,def=SCR&&SCR.defs[n.n];
+ const a=n.a.map(x=>csEv(x,env));
+ if(def){if(env.ctx.depth>25)throw csErr('Too many nested function calls',ln);if(a.length!=def.params.length)throw csErr('"'+n.n+'" needs '+def.params.length+' argument(s)',ln);
+  const e2={loc:{me:env.loc.me,opponent:env.loc.opponent,side:env.loc.side,piece:env.loc.piece,from:env.loc.from},ctx:env.ctx,ln};def.params.forEach((p,i)=>e2.loc[p]=a[i]);
+  env.ctx.depth++;const r=csExec(def.body,e2);env.ctx.depth--;return r&&r.sig=='ret'?r.v:null}
+ const b=env.ctx.S.b;
+ switch(n.n){
+  case'squares_of':return csL(a[0]).filter(x=>x&&typeof x=='object'&&x.p!==undefined).map(x=>({s:x.p}));
+  case'pieces_on':return csL(a[0]).filter(x=>x&&typeof x=='object'&&x.s!==undefined&&b[x.s]).map(x=>csPc(b,x.s));
+  case'of_kind':{const k=csK(a[1]);return csL(a[0]).filter(x=>x&&x.p!==undefined&&x.k===k)}
+  case'of_color':{const c=csStr(a[1])=='black'?'b':'w';return csL(a[0]).filter(x=>x&&x.p!==undefined&&x.c==c)}
+  case'with_tag':{const g=csStr(a[1]),T=env.ctx.S.tg||{};return csL(a[0]).filter(x=>x&&x.p!==undefined&&(x.tgs||T[x.p]||[]).includes(g))}
+  case'only_empty':return csL(a[0]).filter(x=>x&&x.s!==undefined&&!b[x.s]);
+  case'only_occupied':return csL(a[0]).filter(x=>x&&x.s!==undefined&&b[x.s]);
+  case'count_kind':case'where_is':{const k=csK(a[0]),c=a.length>1?(csStr(a[1])=='black'?'b':'w'):null,o=[];b.forEach((x,i)=>{if(x&&x[1]==k&&(!c||x[0]==c))o.push({s:i})});return n.n=='count_kind'?o.length:o}
+  case'born':return((env.ctx.S.born||{})[csK(a[0])])||0;
+  case'index_of':return csL(a[0]).findIndex(x=>csEq(x,a[1]))+1;
+  case'take':return csL(a[0]).slice(0,Math.max(0,csNum(a[1],ln)));
+  case'kinds_on_board':return[...new Set(b.filter(Boolean).map(x=>x[1]))].map(k=>({k}));
+  case'sum':return(Array.isArray(a[0])?a[0]:a).reduce((t,x)=>t+csNum(x,ln),0);
+  case'range':{const lo=csNum(a[0],ln),hi=a.length>1?csNum(a[1],ln):lo,s0=a.length>1?lo:1,o=[];for(let i=s0;i<=hi&&o.length<200;i++)o.push(i);return o}
+  case'sort':return Array.isArray(a[0])?[...a[0]].sort((x,y)=>typeof x=='number'&&typeof y=='number'?x-y:csStr(x)<csStr(y)?-1:1):a[0];
+  case'unique':return Array.isArray(a[0])?a[0].filter((x,i)=>a[0].findIndex(y=>csEq(x,y))==i):a[0];
+  case'replace':return csStr(a[0]).split(csStr(a[1])).join(csStr(a[2]));
+  case'num':{const v=parseFloat(csStr(a[0]));return isNaN(v)?null:v}
+  case'str':return csStr(a[0]);
+  case'has_tag':return!!(a[0]&&a[0].p!==undefined&&(a[0].tgs||(env.ctx.S.tg&&env.ctx.S.tg[a[0].p])||[]).includes(csStr(a[1])));
+  case'row':{const r=csNum(a[0],ln),o=[];if(r>=1&&r<=8)for(let f=0;f<8;f++)o.push({s:(8-r)*8+f});return o}
+  case'col':{const f='abcdefgh'.indexOf(csStr(a[0]).toLowerCase()),o=[];if(f>=0)for(let r=0;r<8;r++)o.push({s:r*8+f});return o}
+  case'king_of':{const i=b.indexOf((csStr(a[0])=='black'?'b':'w')+'K');return i<0?null:csPc(b,i)}
+  case'material':{const c=csStr(a[0])=='black'?'b':'w',V={P:1,N:3,B:3,R:5,Q:9};return b.reduce((t,x)=>t+(x&&x[0]==c?(V[x[1]]||0):0),0)}
+  case'is_check':{const c=csStr(a[0])=='black'?'b':'w',i=b.indexOf(c+'K');return i>=0&&!!att(b,i,c=='w'?'b':'w')}
+  case'marked':{const o=[],m=env.ctx.S.mk||{};for(const k in m)if(m[k].includes(csStr(a[0])))o.push({s:+k});return o}
+  case'is_marked':{const m=(env.ctx.S.mk||{})[csSi(a[0],ln)];return!!(m&&m.includes(csStr(a[1])))}
+  case'mirror':{const i=csSi(a[0],ln);return{s:(i>>3)*8+(7-(i&7))}}
+  case'rotate':{const i=csSi(a[0],ln),q=(((Math.round(csNum(a[1],ln)/90))%4)+4)%4;let x=i&7,y=i>>3;for(let k=0;k<q;k++){const nx=7-y;y=x;x=nx}return{s:y*8+x}}
+  case'between':{const A=csSi(a[0],ln),B=csSi(a[1],ln),dx=(B&7)-(A&7),dy=(B>>3)-(A>>3),o=[];if((!dx&&!dy)||!(dx==0||dy==0||Math.abs(dx)==Math.abs(dy)))return o;const sx=Math.sign(dx),sy=Math.sign(dy);let x=(A&7)+sx,y=(A>>3)+sy;while(x!=(B&7)||y!=(B>>3)){o.push({s:y*8+x});x+=sx;y+=sy}return o}
+  case'tagged_count':{const g=csStr(a[0]),T=env.ctx.S.tg||{};let c=0;for(const k in T)if(b[k]&&T[k].includes(g))c++;return c}
+  case'sqrt':return Math.sqrt(csNum(a[0],ln));case'pow':return Math.pow(csNum(a[0],ln),csNum(a[1],ln));case'ceil':return Math.ceil(csNum(a[0],ln));case'sign':return Math.sign(csNum(a[0],ln));
+  case'upper':return csStr(a[0]).toUpperCase();case'lower':return csStr(a[0]).toLowerCase();
+  case'join':return(Array.isArray(a[0])?a[0]:[a[0]]).map(csStr).join(a.length>1?csStr(a[1]):', ');
+  case'reverse':return Array.isArray(a[0])?[...a[0]].reverse():a[0];
+  case'contains':return Array.isArray(a[0])?a[0].some(x=>csEq(x,a[1])):csStr(a[0]).includes(csStr(a[1]));
+  case'is_light':{const q=csSi(a[0],ln);return((q>>3)+(q&7))%2==0}
+  case'neighbors':{const i=csSi(a[0],ln),o=[];for(let d=-1;d<=1;d++)for(let e=-1;e<=1;e++){if(!d&&!e)continue;const x=(i&7)+e,y=(i>>3)+d;if(x>=0&&x<8&&y>=0&&y<8)o.push({s:y*8+x})}return o}
+  case'empty_squares':{const o=[];for(let i=0;i<64;i++)if(!b[i])o.push({s:i});return o}
+  case'tags_of':{const v=a[0];return v&&v.p!==undefined?[...(v.tgs||(env.ctx.S.tg&&env.ctx.S.tg[v.p])||[])]:[]}
+  case'distance':return csDist(csSi(a[0],ln),csSi(a[1],ln));
+  case'count':case'len':return Array.isArray(a[0])?a[0].length:typeof a[0]=='string'?a[0].length:a[0]==null?0:1;
+  case'abs':return Math.abs(csNum(a[0],ln));case'floor':return Math.floor(csNum(a[0],ln));case'round':return Math.round(csNum(a[0],ln));
+  case'min':return Math.min(...a.map(x=>csNum(x,ln)));case'max':return Math.max(...a.map(x=>csNum(x,ln)));
+  case'first':return Array.isArray(a[0])&&a[0].length?a[0][0]:null;case'last':return Array.isArray(a[0])&&a[0].length?a[0][a[0].length-1]:null;
+  case'random':{if(Array.isArray(a[0]))return a[0].length?a[0][Math.random()*a[0].length|0]:null;const lo=csNum(a[0],ln),hi=csNum(a[1],ln);return lo+Math.floor(Math.random()*(hi-lo+1))}
+  case'square':{const f='abcdefgh'.indexOf(String(a[0]).toLowerCase()),r=csNum(a[1],ln);return(f<0||r<1||r>8)?null:{s:(8-r)*8+f}}
+  case'piece_at':{const i=csSi(a[0],ln);return b[i]?csPc(b,i):null}
+  case'step':{const i=csRel(env,csSi(a[0],ln),csNum(a[1],ln),csNum(a[2],ln));return i<0?null:{s:i}}
+  case'line':{const o=[];let i=csSi(a[0],ln);const dx=csNum(a[1],ln),dy=csNum(a[2],ln);if(!dx&&!dy)return o;for(let k=0;k<7;k++){i=csRel(env,i,dx,dy);if(i<0)break;o.push({s:i});if(b[i])break}return o}}
+ throw csErr('Unknown function "'+n.n+'"',ln)}
+function csEv(n,env){if(++env.ctx.steps>env.ctx.max)throw csErr('The script ran too long (infinite loop?)',env.ln);
+ switch(n.t){
+  case'lit':return n.v;case'sq':return{s:n.v};case'kind':return{k:n.k};case'var':return csVget(env,n.n);
+  case'list':return n.a.map(x=>csEv(x,env));
+  case'cat':return n.parts.map(x=>csStr(csEv(x,env))).join('');
+  case'or':{const a=csEv(n.a,env);return csTruthy(a)?a:csEv(n.b,env)}
+  case'and':{const a=csEv(n.a,env);return csTruthy(a)?csEv(n.b,env):a}
+  case'not':return!csTruthy(csEv(n.a,env));
+  case'neg':return-csNum(csEv(n.a,env),env.ln);
+  case'eq':return csEq(csEv(n.a,env),csEv(n.b,env));
+  case'in':{const a=csEv(n.a,env),b=csEv(n.b,env);if(Array.isArray(b))return b.some(x=>csEq(x,a));if(typeof b=='string')return b.includes(csStr(a));return false}
+  case'bin':return csBin(n.o,csEv(n.a,env),csEv(n.b,env),env);
+  case'isk':{const v=csEv(n.a,env);return!!(v&&typeof v=='object'&&v.k===n.k)}
+  case'rel':{const v=csEv(n.a,env);if(!v||typeof v!='object'||v.p===undefined)return false;return n.r=='e'?v.c!=csMe(env):v.c==csMe(env)}
+  case'st':{const v=csEv(n.a,env),S=env.ctx.S;if(n.s=='empty'){if(Array.isArray(v))return!v.length;if(v&&v.s!==undefined)return!S.b[v.s];return v==null}
+   if(!v||v.p===undefined)return false;const T={frozen:S.frz,protected:S.prt}[n.s];return!!(T&&T[v.p])}
+  case'hasmark':{const v=csEv(n.a,env),i=v&&typeof v=='object'?(v.s!==undefined?v.s:v.p):-1,m=(env.ctx.S.mk||{})[i];return!!(m&&m.includes(csStr(csEv(n.g,env))))}
+  case'hastag':{const v=csEv(n.a,env),g=csStr(csEv(n.g,env)),S=env.ctx.S;return!!(v&&v.p!==undefined&&(v.tgs||(S.tg&&S.tg[v.p])||[]).includes(g))}
+  case'btw':{const v=csNum(csEv(n.a,env),env.ln),x=csNum(csEv(n.lo,env),env.ln),y=csNum(csEv(n.hi,env),env.ln);return v>=Math.min(x,y)&&v<=Math.max(x,y)}
+  case'par':{const v=csNum(csEv(n.a,env),env.ln);return(v%2!=0)==n.odd}
+  case'call':return csCall(n,env);
+  case'prop':return csProp(csEv(n.o,env),n.n,env);
+  case'q':return csQuery(n,env)}
+ throw csErr('Bad expression',env.ln)}
+function csExec(L,env){for(const s of L){env.ln=s.ln;const r=csRun(s,env);if(r)return r}return null}
+function csLoop(st,env,it){const r=csExec(st.b,env);if(r){if(r.sig=='brk')return'b';if(r.sig=='cnt')return'';return r}return''}
+function csRun(st,env){const ctx=env.ctx,S=ctx.S,ln=st.ln,W=()=>{if(ctx.ro)throw csErr('This action is not allowed inside "moves for" blocks',ln)};
+ if(++ctx.steps>ctx.max)throw csErr('The script ran too long (infinite loop?)',ln);
+ const me=csMe(env),opp=me=='w'?'b':'w';
+ const turns=()=>st.f?-1:Math.max(1,Math.min(50,Math.floor(csNum(csEv(st.n,env),ln))));
+ switch(st.t){
+  case'set':csVset(env,st.n,csEv(st.e,env));return null;
+  case'rem':{const has=csHop(env.loc,st.n)||(S.sv&&csHop(S.sv,st.n));if(!has)csVset(env,st.n,csEv(st.e,env));return null}
+  case'aug':{const cur=csVget(env,st.n),v=csEv(st.e,env);csVset(env,st.n,csBin(st.o,cur,v,env));return null}
+  case'ex':csEv(st.e,env);return null;
+  case'if':{for(const b of st.br)if(csTruthy(csEv(b.c,env)))return csExec(b.b,env);return st.el?csExec(st.el,env):null}
+  case'while':{let n=0;while(csTruthy(csEv(st.c,env))){if(++n>1000)throw csErr('Loop ran more than 1000 times',ln);const r=csLoop(st,env);if(r==='b')break;if(r)return r}return null}
+  case'rep':{const n=Math.min(500,Math.floor(csNum(csEv(st.n,env),ln)));for(let i=0;i<n;i++){const r=csLoop(st,env);if(r==='b')break;if(r)return r}return null}
+  case'for':{let l=csEv(st.e,env);if(l==null)l=[];if(!Array.isArray(l))l=[l];for(const x of l.slice(0,500)){env.loc[st.v]=x;const r=csLoop(st,env);if(r==='b')break;if(r)return r}return null}
+  case'ret':return{sig:'ret',v:st.e?csEv(st.e,env):null};
+  case'stop':return{sig:'ret',v:null};
+  case'break':return{sig:'brk'};case'continue':return{sig:'cnt'};
+  case'can':{if(!ctx.out)throw csErr('"can move to" works only inside "moves for ..." blocks',ln);const v=csEv(st.e,env);for(const x of(Array.isArray(v)?v:[v])){if(x&&typeof x=='object'&&(x.s!==undefined||x.p!==undefined))ctx.out.push({s:x.s!==undefined?x.s:x.p,m:st.m})}return null}
+  case'forget':{if(csHop(env.loc,st.n))delete env.loc[st.n];if(!ctx.ro&&S.sv&&csHop(S.sv,st.n))delete S.sv[st.n];return null}
+  case'clm':{W();S.mk={};return null}
+  case'cpt':{W();const a=csTg(csEv(st.a,env),env)[0];if(!a)return null;const tags=S.tg[a.p]||[];if(!tags.length)return null;for(const q of csTg(csEv(st.b,env),env)){if(q.p==a.p)continue;S.tg[q.p]=[...new Set([...(S.tg[q.p]||[]),...tags])].slice(0,8)}return null}
+  case'rnt':{W();const g1=csStr(csEv(st.g1,env)).slice(0,24),g2=csStr(csEv(st.g2,env)).slice(0,24);const ks=st.e?csTg(csEv(st.e,env),env).map(q=>q.p):Object.keys(S.tg).map(Number);
+   for(const k of ks){const a=S.tg[k];if(!a||!a.includes(g1))continue;S.tg[k]=[...new Set(a.map(x=>x==g1?g2:x))].slice(0,8)}return null}
+  case'unp':{W();for(const q of csTg(csEv(st.e,env),env))delete S.prt[q.p];return null}
+  case'cnv':{W();for(const q of csTg(csEv(st.e,env),env)){const x=S.b[q.p];if(!x||x[1]=='K')continue;const nc=st.c=='w'||st.c=='b'?st.c:st.c=='e'?opp:me;S.b[q.p]=nc+x[1]}return null}
+  case'shf':{W();const ps=csTg(csEv(st.e,env),env).filter(q=>S.b[q.p][1]!='K'),idx=ps.map(q=>q.p);if(idx.length<2)return null;
+   const it=idx.map(i=>({b:S.b[i],tg:S.tg[i],fz:S.frz[i],pr:S.prt[i]}));for(let k=it.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[it[k],it[r]]=[it[r],it[k]]}
+   if(idx.some((j,k)=>it[k].b[1]=='P'&&(j<8||j>55)))return null;
+   idx.forEach((j,k)=>{for(const T of[S.tg,S.frz,S.prt])delete T[j];S.b[j]=it[k].b;if(it[k].tg)S.tg[j]=it[k].tg;if(it[k].fz)S.frz[j]=it[k].fz;if(it[k].pr)S.prt[j]=it[k].pr});return null}
+  case'like':{if(!ctx.out)throw csErr('"can move like" works only inside "moves for ..." blocks',ln);const pc=env.loc.piece;if(!pc||typeof pc!='object'||csLK>2)return null;csLK++;
+   try{const fb=[...ctx.S.b];fb[pc.p]=pc.c+st.k;const lim=st.up?Math.max(1,Math.min(7,Math.floor(csNum(csEv(st.up,env),ln)))):0;
+    for(const m of pgen(fb,pc.p,pc.c,ctx.ao?1:0,'',-1)){if(lim&&csDist(pc.p,m.t)>lim)continue;ctx.out.push({s:m.t,m:st.m})}}finally{csLK--}return null}
+  case'nomv':case'rstr':{if(!ctx.out)throw csErr('This works only inside "moves for ..." blocks',ln);const v=csEv(st.e,env),set=new Set(csL(v).filter(x=>x&&typeof x=='object').map(x=>x.s!==undefined?x.s:x.p));
+   ctx.out=ctx.out.filter(c=>st.t=='nomv'?!set.has(c.s):set.has(c.s));return null}
+  case'say':{W();const t=csStr(csEv(st.e,env));S.say=((S.say?S.say+' ':'')+t).slice(0,240);return null}
+  case'frz':case'prt':{W();const n=turns(),T=st.t=='frz'?S.frz:S.prt;for(const p of csTg(csEv(st.e,env),env)){if(S.b[p.p][1]=='K'&&st.t=='frz')continue;T[p.p]={n}}return null}
+  case'unf':{W();for(const p of csTg(csEv(st.e,env),env)){delete S.frz[p.p];delete S.prt[p.p]}return null}
+  case'tr':{W();if(st.k=='K')return null;for(const p of csTg(csEv(st.e,env),env)){const x=S.b[p.p];if(x[1]=='K')continue;if(st.k=='P'&&(p.p<8||p.p>55))continue;S.b[p.p]=x[0]+st.k}return null}
+  case'kill':{W();for(const p of csTg(csEv(st.e,env),env)){if(S.b[p.p][1]=='K')continue;S.b[p.p]='';delete S.tg[p.p];delete S.frz[p.p];delete S.prt[p.p]}return null}
+  case'spawn':{W();const at=csEv(st.at,env);if(!at||at.s===undefined||S.b[at.s]||st.k=='K')return null;if(st.k=='P'&&(at.s<8||at.s>55))return null;
+   const c=st.c=='w'||st.c=='b'?st.c:st.c=='e'?opp:me;S.born=S.born||{};S.born[st.k]=(S.born[st.k]||0)+1;S.b[at.s]=c+st.k;{const t=MOD.pieces[st.k]&&MOD.pieces[st.k].tags;if(t&&t.length)S.tg[at.s]=[...t]}return null}
+  case'mv':{W();const ps=csTg(csEv(st.e,env),env),d=csEv(st.d,env);if(!ps.length||!d||d.s===undefined)return null;const p=ps[0],x=S.b[d.s];if(x&&x[1]=='K')return null;if(S.b[p.p][1]=='P'&&(d.s<8||d.s>55))return null;
+   S.b[d.s]=S.b[p.p];S.b[p.p]='';for(const T of[S.tg,S.frz,S.prt]){const e=T[p.p];delete T[d.s];if(e){T[d.s]=e;delete T[p.p]}}return null}
+  case'swp':{W();const a=csTg(csEv(st.a,env),env)[0],b=csTg(csEv(st.b,env),env)[0];if(!a||!b||a.p==b.p)return null;
+   const t=S.b[a.p];S.b[a.p]=S.b[b.p];S.b[b.p]=t;for(const T of[S.tg,S.frz,S.prt]){const ea=T[a.p],eb=T[b.p];delete T[a.p];delete T[b.p];if(ea)T[b.p]=ea;if(eb)T[a.p]=eb}return null}
+  case'tag':case'untag':{W();const g=csStr(csEv(st.g,env)).slice(0,24);for(const p of csTg(csEv(st.e,env),env)){const a=(S.tg[p.p]||[]).filter(x=>x!=g);if(st.t=='tag'&&a.length<8)a.push(g);if(a.length)S.tg[p.p]=a;else delete S.tg[p.p]}return null}
+  case'push':{W();const n=Math.max(0,Math.min(8,Math.floor(csNum(csEv(st.n,env),ln))));let ps=csTg(csEv(st.e,env),env);
+   const rot=st.rot?csNum(csEv(st.rot,env),ln):0,tgv=st.tw?csEv(st.tw,env):null,tg1=Array.isArray(tgv)?tgv[0]:tgv,ti=tg1&&typeof tg1=='object'?(tg1.s!==undefined?tg1.s:tg1.p!==undefined?tg1.p:-1):-1,
+    so={right:(a,b)=>(b.p&7)-(a.p&7),left:(a,b)=>(a.p&7)-(b.p&7),up:(a,b)=>a.p-b.p,down:(a,b)=>b.p-a.p}[st.d],RG=[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];if(so)ps.sort(so);
+   for(const p of ps){let i=p.p;const x0=S.b[i];if(!x0)continue;const fw=x0[0]=='w'?1:-1,
+     B={right:[1,0],left:[-1,0],up:[0,1],down:[0,-1],forward:[0,fw],backward:[0,-fw],back:[0,-fw],upleft:[-1,1],upright:[1,1],downleft:[-1,-1],downright:[1,-1],forwardleft:[-1,fw],forwardright:[1,fw],backleft:[-1,-fw],backright:[1,-fw]};
+    let D=B[st.d];
+    if(st.d=='toward'||st.d=='away'){if(ti<0||ti==i)continue;D=[Math.sign((ti&7)-(i&7)),Math.sign((7-(ti>>3))-(7-(i>>3)))];if(st.d=='away')D=[-D[0],-D[1]]}
+    if(!D)continue;
+    if(rot){const q=Math.round(rot/45),k=RG.findIndex(r=>r[0]==D[0]&&r[1]==D[1]);if(k<0)continue;D=RG[(((k+q)%8)+8)%8]}
+    const isP=x0[1]=='P',c0=x0[0];
+    for(let k=0;k<n;k++){const x=(i&7)+D[0],y=(7-(i>>3))+D[1];if(x<0||x>7||y<0||y>7)break;const j=(7-y)*8+x;if(S.b[j])break;if(isP&&(c0=='w'?j>55:j<8))break;
+     S.b[j]=S.b[i];S.b[i]='';for(const T of[S.tg,S.frz,S.prt])if(T[i]){T[j]=T[i];delete T[i]}i=j;
+     if(isP&&(c0=='w'?j<8:j>55)){const pk0=(MOD.rules.promo||'Q')[0];S.b[j]=c0+(MOD.pieces[pk0]?pk0:'Q');break}}}
+   return null}
+  case'cln':{W();const ps=csTg(csEv(st.e,env),env),d=csEv(st.d,env);if(!ps.length||!d||d.s===undefined||S.b[d.s])return null;const p=ps[0];if(S.b[p.p][1]=='K'||(S.b[p.p][1]=='P'&&(d.s<8||d.s>55)))return null;S.b[d.s]=S.b[p.p];S.born=S.born||{};S.born[S.b[p.p][1]]=(S.born[S.b[p.p][1]]||0)+1;if(S.tg[p.p])S.tg[d.s]=[...S.tg[p.p]];return null}
+  case'exp':{W();const r=Math.max(0,Math.min(4,Math.floor(csNum(csEv(st.r,env),ln)))),c=csEv(st.e,env),i=csSi(Array.isArray(c)?c[0]:c,ln);for(let j=0;j<64;j++)if(S.b[j]&&S.b[j][1]!='K'&&!S.prt[j]&&csDist(i,j)<=r){S.b[j]='';delete S.tg[j];delete S.frz[j];delete S.prt[j]}return null}
+  case'toggle':{W();const g=csStr(csEv(st.g,env)).slice(0,24);for(const p of csTg(csEv(st.e,env),env)){const a=S.tg[p.p]||[];if(a.includes(g)){const r=a.filter(x=>x!=g);if(r.length)S.tg[p.p]=r;else delete S.tg[p.p]}else if(a.length<8)S.tg[p.p]=[...a,g]}return null}
+  case'clr':{W();for(const p of csTg(csEv(st.e,env),env))delete S.tg[p.p];return null}
+  case'mark':case'unmark':{W();const g=csStr(csEv(st.g,env)).slice(0,24),v=csEv(st.e,env);S.mk=S.mk||{};for(const x of(Array.isArray(v)?v:[v])){if(!x||typeof x!='object')continue;const i=x.s!==undefined?x.s:x.p;if(i===undefined)continue;const a=(S.mk[i]||[]).filter(y=>y!=g);if(st.t=='mark'&&a.length<6)a.push(g);if(a.length)S.mk[i]=a;else delete S.mk[i]}return null}
+  case'snd':{W();const k=csStr(csEv(st.e,env));if(['move','capture','check','mate'].includes(k))snd(k);return null}
+  case'pass':{W();S.xt=opp;return null}
+  case'xt':{W();const c=csEv(st.e,env);if(c=='white'||c=='black')S.xt=c[0];return null}
+  case'skp':{W();const c=csEv(st.e,env);if(c=='white'||c=='black'){S.skip=S.skip||{};S.skip[c[0]]=Math.min(3,(S.skip[c[0]]||0)+1)}return null}
+  case'end':{W();if(st.d)S.over={r:'Remis (skrypt moda)'};else{const c=csEv(st.e,env);if(c=='white'||c=='black')S.over={r:'Wygrywają '+(c=='white'?'białe':'czarne')+' (skrypt moda)',w:c[0]}}return null}}
+ throw csErr('Unknown statement',ln)}
+
+/* ---------- zdarzenia gry ---------- */
+function initTags(){S.tg={};S.mk={};S.born={};if(!MOD)return;S.b.forEach((x,i)=>{const t=x&&MOD.pieces[x[1]]&&MOD.pieces[x[1]].tags;if(t&&t.length)S.tg[i]=[...t]})}
+function csUI(evn,i){if(!MOD||!SCR||!S||S.ph!='play'||S.over||net=='g'||!SCR.ev.some(h=>h.ev==evn))return;
+ if(BOT&&S!==PVS&&(S.turn==BOT.c||botBusy))return;
+ const pc=S.b[i]?csPc(S.b,i):null;if(evn!='sqclick'&&!pc)return;
+ for(const T of['sv','tg','frz','prt','mk','born'])S[T]=JSON.parse(JSON.stringify(S[T]||{}));S.say='';
+ const vr=csVars(S.turn,{square:{s:i},...(pc?{piece:pc}:{})});csHandle(csCtx(60000),evn,vr,evn=='sqclick'?null:pc);
+ if(S.xt){S.turn=S.xt;S.xt=null}S.hist=[...(S.hist||[]).slice(0,-1),pk(S)];sync();if(BOT&&S!==PVS)setTimeout(botNext,350)}
+function csFail(e){S.say=((S.say?S.say+' ':'')+(e&&e.cs?'⚠ chess# (line '+e.ln+'): '+e.message:'⚠ chess# internal error')).slice(0,300)}
+function csHandle(ctx,evn,vr,fk){for(const h of SCR.ev){if(h.ev!=evn)continue;if(h.n&&(S.mv||[]).length%(2*h.n))continue;if(fk){if(h.col&&h.col!=fk.c)continue;if(h.kind&&h.kind!=fk.k)continue;if(h.tag&&!(fk.tgs||(S.tg&&S.tg[fk.p])||[]).includes(h.tag))continue}
+ const env={loc:{...vr},ctx,ln:h.ln};try{csExec(h.body,env)}catch(e){csFail(e)}}}
+const csVars=(sd,x)=>({me:CSF[sd],opponent:CSF[sd=='w'?'b':'w'],side:CSF[sd],turn_number:(S.mv||[]).length,...x});
+function runStart(){const ctx=csCtx(60000),vr=csVars('w',{turn_number:0}),env={loc:{...vr},ctx,ln:0};
+ try{csExec(SCR.init,env)}catch(e){csFail(e)}csHandle(ctx,'start',vr,null);S.hist=[pk(S)]}
+function runHooks(pv,m){const mover=pv.turn,cl2=x=>JSON.parse(JSON.stringify(x||{}));
+ S.sv=cl2(S.sv);S.say='';S.skip=cl2(S.skip);
+ for(const T of['tg','frz','prt']){const old=cl2(S[T]),nw={};for(const k in old){let q=+k;if(q==m.f)q=m.t;else if(q==m.t)continue;if(S.b[q])nw[q]=old[k]}S[T]=nw}
+ for(const T of['frz','prt'])for(const k in S[T]){const h=S[T][k],x=S.b[k];if(x&&x[0]==mover&&h.n>0&&--h.n==0)delete S[T][k]}
+ const ctx=csCtx(60000),vsq=m.ep?m.t+(mover=='w'?8:-8):m.t,cap=pv.b[m.t]||(m.ep?pv.b[vsq]:''),aft=S.b[m.t],pcm=aft?{p:m.t,k:aft[1],c:aft[0]}:null,
+  vic=cap?{p:vsq,k:cap[1],c:cap[0],dead:1,tgs:(pv.tg||{})[vsq]||[]}:null,base={from:{s:m.f},to:{s:m.t}};
+ if(pcm){csHandle(ctx,'move',csVars(mover,{...base,piece:pcm,...(vic?{victim:vic}:{})}),pcm);
+  if(vic){csHandle(ctx,'capture',csVars(mover,{...base,piece:pcm,victim:vic}),pcm);csHandle(ctx,'captured',csVars(mover,{...base,piece:vic,victim:vic,attacker:pcm}),vic)}
+  if(m.pr)csHandle(ctx,'promote',csVars(mover,{...base,piece:pcm}),pcm);if(m.dp)csHandle(ctx,'dmove',csVars(mover,{...base,piece:pcm}),pcm)}
+ {const kp=S.b.indexOf(S.turn+'K');if(pcm&&kp>=0&&att(S.b,kp,mover))csHandle(ctx,'check',csVars(mover,{...base,piece:pcm}),null);
+  if(m.cs)csHandle(ctx,'castle',csVars(mover,{...base,piece:pcm}),null);if(m.ep)csHandle(ctx,'enpassant',csVars(mover,{...base,piece:pcm,victim:vic}),null)}
+ csHandle(ctx,'moveend',csVars(mover,{}),null);if(mover=='b')csHandle(ctx,'turnend',csVars(mover,{}),null);csHandle(ctx,'every',csVars(mover,{}),null);
+ if(S.xt){S.turn=S.xt;S.xt=null}
+ let g=0;while(S.skip[S.turn]>0&&g++<4){S.skip[S.turn]--;S.turn=S.turn=='w'?'b':'w'}
+ csHandle(ctx,'movestart',csVars(S.turn,{}),null);if(S.turn=='w')csHandle(ctx,'turnstart',csVars(S.turn,{}),null);
+ if(S.xt){S.turn=S.xt;S.xt=null}
+ if(!S.over&&SCR.ev.some(h=>h.ev=='mate'||h.ev=='stalemate')){const L2=legal(S);if(!L2.length){const kp2=S.b.indexOf(S.turn+'K'),ck=kp2>=0&&att(S.b,kp2,S.turn=='w'?'b':'w');csHandle(ctx,ck?'mate':'stalemate',csVars(mover,{...base}),null)}}
+ S.hist=[...(S.hist||[]).slice(0,-1),pk(S)]}
+/* skrypty ruchów: moves for <figura>: */
+let csLK=0;
+function csMoves(b,i,t,ao,k){const o=t=='w'?'b':'w',SS=(typeof S!='undefined'&&S)?S:{},fake={b,sv:SS.sv||{},tg:SS.tg||{},frz:SS.frz||{},prt:SS.prt||{}},
+ ctx={S:fake,steps:0,max:4000,ro:1,depth:0,out:[],ao},env={loc:{me:CSF[t],opponent:CSF[o],side:CSF[t],piece:{p:i,k,c:t},from:{s:i}},ctx,ln:0};
+ try{csExec(SCR.moves[k],env)}catch(e){return[]}
+ const res=[],seen=new Set();
+ for(const c of ctx.out){if(c.s<0||c.s>63||c.s==i||seen.has(c.s+c.m))continue;seen.add(c.s+c.m);const x=b[c.s];
+  if(ao){if(c.m!='m')res.push({f:i,t:c.s});continue}
+  if(!x){if(c.m!='c')res.push({f:i,t:c.s})}else if(x[0]==o&&c.m!='m')res.push({f:i,t:c.s})}
+ return res}
+{const r1=render;render=function(){r1();if(!MOD||!S)return;
+ if(S.say){const m=$('#msg');m.textContent=S.say+' · '+m.textContent}
+ if(S.over){$('#msg').textContent=S.over.r;const ov=$('#ov');ov.hidden=false;ov.innerHTML='<div class="box"><div class="big">🏁 Koniec gry</div><p>'+esc(S.over.r)+'</p>'+(net=='g'?'':'<button class="on" onclick="again()">Nowa gra</button>')+'<button onclick="this.closest(\'#ov\').hidden=true">Zobacz planszę</button></div>'}}}
+
+/* ---------- edytor: przykłady i pomoc ---------- */
+const CSEX=[
+['Prawy klik = strata tury',`# Right-click any piece: the player to move loses the turn right now (it passes to the opponent)\n# and the clicked piece is frozen for 2 turns (kings cannot be frozen).\nwhen a piece is right-clicked:\n    freeze piece for 2 turns\n    pass the turn\n    say "Turn lost!"\n`],
+['Teleport po prawym kliku',`# Right-click a square: the selected-side knight... simplest demo: a random friendly pawn teleports there if the square is empty.\nwhen a square is right-clicked:\n    if square.empty:\n        set who to random(of_kind(all pieces, "pawn"))\n        if who is not none:\n            teleport who to square\n            say "Teleported to " + square.name\n`],
+['Prawy klik = przełącz tag',`# Right-click any piece (also an enemy one) to toggle the tag "marked". A gold badge shows tagged pieces.
+when a piece is right-clicked:
+    toggle piece tag "marked"
+    say "Tags: " + join(tags_of(piece), ", ")
+`],
+['Prawy klik na polu = flaga',`# Right-click an empty or full square to place or remove a flag.
+when a square is right-clicked:
+    if is_marked(square, "flag"):
+        unmark square "flag"
+    else:
+        mark square as "flag"
+    say count(marked("flag")) + " flags on the board"
+`],
+['Prawy klik: ile jest i gdzie',`# Right-click a piece: how many of its kind exist, where they stand, how many scripts created.
+when a piece is right-clicked:
+    set same to of_kind(all pieces, piece.kind)
+    say count(same) + " x " + piece.kind + " on " + join(squares_of(same), ", ") + " (spawned: " + born(piece.kind) + ")"
+`],
+['Prawy klik na polu: sąsiedzi',`# Right-click a square: which pieces stand around it.
+when a square is right-clicked:
+    set around to pieces_on(neighbors(square))
+    say count(around) + " pieces around " + square.name + ": " + join(around, "; ")
+`],
+['Szach, roszada, co 3 tury',`when check happens:
+    say "Check!"
+    play sound "check"
+when castling happens:
+    say "Castled on " + to.name
+when every 3 turns:
+    set spot to random(empty_squares())
+    if spot is not none:
+        spawn a friendly pawn at spot
+`],
+['Wędrowne pionki (tag → w prawo)',`# Every pawn gets the tag "runner"; runners slide 1 square right after every move.
+when the game starts:
+    tag all pawns as "runner"
+when a turn ends:
+    for each piece tagged "runner":
+        push it right 1
+`],
+['Klon po biciu',`# When a knight captures, a copy appears on a random empty square (tags are copied too).
+when a knight captures:
+    set spot to random(empty_squares())
+    if spot is not none:
+        clone piece to spot
+        say "The knight cloned itself on " + spot.name
+`],
+['Wybuchowy goniec',`# A captured bishop explodes: everything next to it (except kings) is destroyed.
+when a bishop is captured:
+    say "Boom!"
+    explode victim radius 1
+`],
+['Bohater (tag + zdarzenie)',`# Knights are heroes. A hero that captures is protected for 1 turn
+# and marks all neighbouring pieces with the tag "scared".
+when the game starts:
+    tag all knights as "hero"
+when a piece tagged "hero" captures:
+    protect piece for 1 turn
+    for each sq in neighbors(to):
+        tag sq.piece as "scared"
+`],
+['Zamrażający skoczek',`# A knight freezes every enemy piece standing next to it.
+when a knight moves:
+    for each enemy piece within 1:
+        if it is not a king:
+            freeze it for 1 turn
+            say "Frozen: " + it.kind
+`],
+['Dodatkowe ruchy skoczka',`# Knights get four extra long leaps.
+moves for knight:
+    can move to step(from, 0, 3)
+    can move to step(from, 3, 0)
+    can move to step(from, 0, -3)
+    can move to step(from, -3, 0)
+`],
+['Licznik i pionek z nieba',`# Every 5th move a free pawn drops onto e4 (if empty).
+remember moves_count as 0
+when any piece moves:
+    add 1 to moves_count
+    if moves_count is at least 5:
+        set moves_count to 0
+        spawn a friendly pawn at e4
+        say "A pawn dropped from the sky!"
+`],
+['Zbicie hetmana = wygrana',`when a piece captures:
+    if victim is a queen:
+        say "A queen has fallen!"
+        declare me the winner
+`],
+['Goniec-jeździec (własny ruch)',`# Bishops can also slide one step like a rook, but only to empty squares.
+moves for bishop:
+    can only move to step(from, 1, 0)
+    can only move to step(from, -1, 0)
+    can only move to step(from, 0, 1)
+    can only move to step(from, 0, -1)
+`],['Hipnoza (prawy klik)',`# Prawy klik zakłada / zdejmuje hipnozę.
+# Po każdej turze zahipnotyzowana wroga bierka idzie 1 pole w kierunku swojego przeciwnika
+# (forward = względem koloru, rotated 90 = obrót kierunku o 90 stopni).
+when a piece is right-clicked:
+    toggle piece tag "hipnoza"
+when a turn ends:
+    for each enemy piece:
+        if it has tag "hipnoza":
+            push it forward 1
+`]];
+function pTags(v){EDM.mod.pieces[EP].tags=v.split(',').map(t=>t.trim().slice(0,24)).filter(Boolean).slice(0,8)}
+function pImgDel(){EDM.mod.pieces[EP].img='';medit()}
+function pDup(){const m=EDM.mod,k=[...CUST].find(c=>!m.pieces[c]);if(!k)return alert('Osiągnięto limit figur');m.pieces[k]=JSON.parse(JSON.stringify(m.pieces[EP]));m.pieces[k].name=(m.pieces[EP].name+' II').slice(0,30);EP=k;medit()}
+function bTh(k,v){const t=EDM.mod.theme||(EDM.mod.theme={l:'#eeeed2',d:'#769656'});t[k]=v}
+function mirStart(){EDM.mod.start=EDM.mod.start.split('/').map(r=>[...r].reverse().join('')).join('/');medit()}
+function pImg(inp){const f=inp.files[0];inp.value='';if(!f||!/^image\//.test(f.type)||f.size>3e6)return alert('Wybierz obraz (do 3 MB)');const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const c=document.createElement('canvas'),z=96;c.width=c.height=z;const g=c.getContext('2d'),q=Math.min(im.width,im.height);g.drawImage(im,(im.width-q)/2,(im.height-q)/2,q,q,0,0,z,z);URL.revokeObjectURL(u);EDM.mod.pieces[EP].img=c.toDataURL('image/webp',.85);medit()};
+ im.onerror=()=>{URL.revokeObjectURL(u);alert('Nie udało się wczytać obrazu')};im.src=u}
+/* dokumentacja chess# — otwierana w nowej karcie (blob, bez skryptów) */
+function openDocs(){
+ const kn=document.getElementById('N').innerHTML,E=esc,pre=t=>'<pre>'+E(t)+'</pre>',
+ tb=(h,r)=>'<div class="tw"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr><td><code>'+x[0]+'</code></td>'+x.slice(1).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>',
+ NEW='<span class="new">NOWE</span> ',
+ row=(y,gi,gx,bx)=>[0,1,2,3,4,5,6].map(i=>`<rect x="${20+i*62}" y="${y}" width="62" height="50" fill="${i%2?'#769656':'#eeeed2'}"/>`).join('')+`<circle cx="${51+gi*62}" cy="${y+25}" r="19" fill="#d4a73a" stroke="#3a3326" stroke-width="2"/><circle cx="${51+bx*62}" cy="${y+25}" r="19" fill="#6a6a6a" stroke="#222" stroke-width="2"/>`,
+ tagSvg=`<svg class="g" viewBox="0 0 480 200" width="480">${row(30,1,0,4)}${row(130,2,0,4)}<text x="113" y="22" fill="#f3d98a" font-size="13" text-anchor="middle">tag: runner</text><text x="175" y="122" fill="#f3d98a" font-size="13" text-anchor="middle">tag: runner</text><text x="240" y="100" fill="#efe9d8" font-size="14" text-anchor="middle">⬇ push it right 1 (figura bez tagu stoi w miejscu)</text></svg>`,
+ hero=`<svg width="110" viewBox="0 0 45 45" style="filter:drop-shadow(0 8px 12px #000)">${kn}</svg>`,
+ ev=n=>'<b>'+n+'</b>',
+ SEC=[
+ ['start','🚀 Start',`<p><b>chess#</b> to mały język skryptowy do modów szachowych. Składnia przypomina Pythona, ale słowa są angielskie. Skrypt wpisujesz w <i>Kreator modów → Edytor → ⚙ Skrypt chess#</i>.</p>
+ <ul><li><b>Wcięcia</b> (4 spacje) tworzą bloki, a nagłówek bloku kończy się dwukropkiem.</li><li><b>Komentarz</b> zaczyna się od <code>#</code>. Słowa kluczowe nie rozróżniają wielkości liter.</li><li><b>Teksty</b> w cudzysłowie, ze wstawkami: <code>"pole {to}"</code>. <b>Listy</b>: <code>[a, b]</code>. <b>Pola</b>: <code>e4</code>.</li><li>Skrypt działa w piaskownicy: bez sieci, plików i przeglądarki, z limitem kroków.</li></ul>`+pre(`# minimalny skrypt\nwhen a pawn promotes:\n    say "Nowy hetman na " + to.name\n`)],
+ ['zdarzenia','⏱ Zdarzenia',`<p>Blok <code>when …:</code> uruchamia się, gdy zajdzie zdarzenie. Kolejność po każdym ruchu:</p>
+ <div class="flow">${ev('moves')}<i>→</i>${ev('captures')}<i>→</i>${ev('is captured')}<i>→</i>${ev('promotes')}<i>→</i>${ev('move ends')}<i>→</i>${ev('turn ends (po czarnych)')}<i>→</i>${ev('move starts')}<i>→</i>${ev('turn starts (przed białymi)')}</div>`+
+ tb(['Zdarzenie','Kiedy'],[['when the game starts:','Raz, na początku partii.'],['when a turn starts:','Początek pełnej tury: przed ruchem białych (me = białe).'],['when a turn ends:','Koniec pełnej tury: zawsze po ruchu czarnych (me = czarne, enemy = białe). Aby objąć obie strony, użyj <code>for each piece tagged ...</code> zamiast <code>enemy</code>.'],['when a move ends: / when a move starts:',NEW+'Stare zachowanie: po każdym ruchu dowolnej strony (me = strona, która ruszyła / ma ruszyć).'],['when any piece moves:','Każdy ruch. Zawęź: <code>a bishop</code>, <code>a white knight</code>.'],['when a bishop captures:','Figura bije.'],['when a white knight is captured:','Figura zostaje zbita.'],['when a pawn promotes:','Promocja pionka.'],['… a piece tagged "x" moves:',NEW+'Filtr po tagu: działa z moves, captures, is captured, promotes.'],['when a piece is right-clicked:',NEW+'Prawy klik na figurze (też wrogiej). Zmienne: <code>piece</code>, <code>square</code>. Nie zużywa ruchu.'],['when a square is right-clicked:',NEW+'Prawy klik na dowolnym polu, zmienna <code>square</code> (oraz <code>piece</code>, jeśli stoi tam figura).'],['when a piece is selected:',NEW+'Kliknięcie własnej figury. Zawęź: <code>a white knight</code>.'],['when check happens:',NEW+'Po ruchu, który daje szacha.'],['when castling happens: / when en passant happens:',NEW+'Roszada / bicie w przelocie.'],['when every 3 turns:','Co N pełnych tur (po ruchu czarnych).']])+
+ `<p>Zmienne w zdarzeniach: <code>piece</code> <code>victim</code> <code>attacker</code> <code>from</code> <code>to</code> <code>me</code> <code>opponent</code> <code>side</code> <code>turn_number</code>.</p>`],
+ ['zmienne','📦 Zmienne',tb(['Zapis','Znaczenie'],[['set x to 5','Ustaw (globalna, pamięta wartość do końca gry). Też <code>x = 5</code>.'],['remember x as 0','Ustaw tylko, jeśli zmienna jeszcze nie istnieje.'],['add 1 to x','Dodaj. Też <code>x += 1</code>, <code>increase x by 1</code>.'],['subtract 1 from x','Odejmij. Też <code>decrease x by 1</code>.']])+'<p>Operatory: <code>+ - * / %</code>, <code>== != &lt; &gt;</code>, <code>and or not</code>. Dla tekstu <code>+</code> skleja.</p>'],
+ ['logika','🔀 Warunki i pętle',tb(['Zapis','Znaczenie'],[['if … : / elif … : / else:','Warunek.'],['repeat 3 times:','Powtórz N razy (max 500).'],['while …:','Dopóki prawda (max 1000 obrotów).'],['for each enemy piece:','Dla każdej figury z listy; zmienna <code>it</code>.'],['for each p in LISTA:','Własna nazwa zmiennej pętli.'],['stop / break / continue','Wyjście ze skryptu / z pętli / następny obrót.'],['is, is not, is greater than, is less than, is at least, is at most','Porównania.'],['is a bishop, is enemy, is friendly, is frozen, is protected, is empty, is even, is odd, is in LISTA','Predykaty.'],['X has tag "t"  /  X is tagged "t"',NEW+'Czy figura ma tag.']])],
+ ['figury','🎯 Figury i pola',tb(['Zapis','Znaczenie'],[['nearest enemy piece','Najbliższa wroga figura. Też <code>farthest</code>, <code>random</code>, <code>closest</code>.'],['all white pawns','Lista figur po kolorze i rodzaju.'],['enemy pieces within 2','Figury w zasięgu pól od <code>piece</code> (lub <code>near X</code>).'],['the piece at e4','Figura na polu.'],['the white king','Konkretna figura.'],['count of enemy pieces','Liczba.'],['pieces tagged "x"',NEW+'Filtr po tagu, łączy się z resztą: <code>all enemy pawns tagged "x"</code>.']])+
+ `<p>Własności figury: <code>.kind .color .square .file .rank .x .y .name .frozen .protected .owner</code> ${NEW}<code>.tags</code>. Własności pola: <code>.file .rank .x .y .name .empty .piece</code>. Listy: <code>.length</code>. Własne figury nazywasz jak w edytorze (spacje → _).</p>`],
+ ['tagi','🏷 Tagi bierek',`<p>Tag to etykieta przypięta do konkretnej figury. Figura może mieć do 8 tagów (po max 24 znaki), tag wędruje razem z nią, znika, gdy figura zostanie zbita. Tagi dajesz na dwa sposoby:</p>
+ <ul><li><b>w edytorze</b> pole <i>🏷 Tagi</i> przy figurze: każda figura tego rodzaju dostaje je na starcie (i przy <code>spawn</code>),</li><li><b>w skrypcie</b> przez <code>tag</code> / <code>untag</code>.</li></ul>${tagSvg}`+
+ pre(`# każda bierka z tagiem "runner" idzie w prawo\nwhen a turn ends:\n    for each piece tagged "runner":\n        push it right 1\n`)],
+ ['klik','🖱 Kliknięcia i znaczniki','<p>Skrypt może reagować na myszkę: <b>prawy przycisk</b> na planszy uruchamia <code>when a piece is right-clicked:</code> albo <code>when a square is right-clicked:</code> (działa w partii lokalnej i u hosta). Wewnątrz <code>me</code> to strona, której jest kolej. Dzięki temu klik może nadać tag, postawić flagę lub oddać ruch.</p>'+pre(CSEX[0][1])+pre(CSEX[1][1])],
+ ['akcje','⚡ Akcje',tb(['Zapis','Co robi'],[['say "tekst {piece.square}"','Komunikat nad planszą.'],['freeze X for 2 turns','Figura nie może się ruszać (też <code>forever</code>). Króla nie zamrozisz.'],['protect X for 2 turns','Nie można jej zbić.'],['unfreeze X','Zdejmuje zamrożenie i ochronę.'],['transform X into queen','Zmienia rodzaj figury.'],['destroy X','Usuwa figurę (nie króla).'],['spawn a friendly knight at e4','Nowa figura na pustym polu (<code>white</code>, <code>black</code>, <code>enemy</code>, <code>friendly</code>).'],['move X to e4','Przenosi figurę.'],['swap X with Y','Zamienia dwie figury miejscami.'],['give me another move','Dodatkowy ruch.'],['skip the turn of opponent','Przeciwnik traci kolejkę.'],['declare me the winner / declare a draw','Koniec gry.'],['tag X as "t"',NEW+'Dodaje tag.'],['untag X "t"',NEW+'Zdejmuje tag.'],['push X right 2',NEW+'Przesuwa figurę o N pól, zatrzymuje się przed przeszkodą lub krawędzią. Kierunki: <code>right left up down forward backward</code>.'],['clone X to e4',NEW+'Kopiuje figurę (z tagami) na puste pole.'],['explode e4 radius 1',NEW+'Niszczy wszystko wokół (poza królami i chronionymi), promień max 4.'],['toggle X tag "t"',NEW+'Dodaje tag, a jeśli już jest, zdejmuje.'],['clear tags of X',NEW+'Zdejmuje wszystkie tagi.'],['mark e4 as "flag" / unmark e4 "flag"',NEW+'Znaczniki na polach (złota ramka na planszy).'],['play sound "check"',NEW+'Dźwięk: <code>move capture check mate</code>.'],['pass the turn',NEW+'Oddaje ruch przeciwnikowi (np. po prawym kliku).']])],
+ ['funkcje','🧮 Funkcje',tb(['Funkcja','Wynik'],[['distance(a,b) count(l) abs min max floor round random(a,b) first last','Podstawowe.'],['square("e",4) piece_at(sq) step(sq,right,forward) line(sq,right,forward)','Pola i promienie.'],['sqrt(x) pow(x,y) ceil(x) sign(x)',NEW+'Matematyka.'],['upper(t) lower(t) join(lista,sep) reverse(lista) contains(a,b)',NEW+'Tekst i listy.'],['neighbors(sq)',NEW+'Lista do 8 sąsiednich pól.'],['empty_squares()',NEW+'Lista pustych pól. Z <code>random(...)</code> daje losowe pole.'],['is_light(sq)',NEW+'Czy pole jest jasne.'],['tags_of(X)',NEW+'Lista tagów figury.'],['has_tag(X,"t")',NEW+'Czy figura ma tag.'],['marked("n") is_marked(sq,"n") X.marks / X is marked "n"',NEW+'Znaczniki pól.'],['sum range sort unique replace num str',NEW+'Listy, liczby, teksty.'],['row(3) col("e")',NEW+'Pola rzędu i kolumny.'],['king_of("white") material("black") is_check("white")',NEW+'Król, wartość materiału (P1 N3 B3 R5 Q9), czy jest szach.'],['squares_of(L) pieces_on(L)',NEW+'Lista figur → ich pola; lista pól → stojące na nich figury.'],['of_kind(L,kind) of_color(L,"white") with_tag(L,"t")',NEW+'Filtry listy figur.'],['only_empty(L) only_occupied(L)',NEW+'Filtry listy pól.'],['count_kind(kind,"white") where_is(kind,"black")',NEW+'Ile jest figur danego rodzaju i na jakich polach. Rodzaj to <code>piece.kind</code>, <code>pawn</code> albo nazwa własnej figury; kolor opcjonalny.'],['born(kind)',NEW+'Ile figur tego rodzaju utworzono skryptem (<code>spawn</code>, <code>clone</code>).'],['index_of(L,x) take(L,n) kinds_on_board()',NEW+'Pozycja w liście (0 = brak), pierwsze N, rodzaje obecne na planszy.']])+pre(`define bonus(a, b):\n    return a * 2 + b\n`)],
+ ['ruchy','♞ Własne ruchy',`<p>Blok <code>moves for knight:</code> dodaje ruchy do tych z tabeli figury. „forward” liczy się względem koloru figury.</p>`+tb(['Zapis','Znaczenie'],[['can move to step(from,0,3)','Ruch na pole (puste lub bicie).'],['can only move to …','Tylko puste pole.'],['can only capture …','Tylko bicie.'],['can move to line(from,1,1)','Promień do pierwszej przeszkody.']])],
+ ['edytor','🛠 Edytor moda',`<ul><li><b>Figury</b>: nazwa, wygląd (domyślny, własny znak lub ${NEW}<b>🖼 własny obrazek</b>), ${NEW}<b>🏷 tagi startowe</b>, ruchy (dx, dy, zasięg, symetrycznie, przeskakuje), ${NEW}<b>⧉ duplikowanie</b>.</li><li><b>Obrazek</b>: dowolny plik graficzny jest przycinany do kwadratu 96×96 i zapisany w modzie (eksport JSON i link go zawierają). Figura pojawia się w kółku z obwódką koloru strony.</li><li>${NEW}<b>Plansza</b>: własne kolory jasnych i ciemnych pól.</li><li><b>Pozycja startowa</b>: zapis tekstowy, edycja na planszy, ${NEW}<b>↔ lustro</b>.</li><li>Więcej gotowych ruchów: wielki skoczek, skok o 2, krok do przodu.</li></ul>`],
+ ['nowe3','🆕 Nowe funkcje (po 3 na kategorię)',`<p>Dodatki do <code>push</code>: kierunki ukośne <code>upleft upright downleft downright forwardleft forwardright backleft backright</code>, <code>toward Y</code> / <code>away from Y</code> (do / od pola lub figury) oraz obrót <code>rotated 90</code> (wielokrotności 45°, zgodnie z ruchem wskazówek zegara). Pionek pchnięty na swoją linię promocji awansuje automatycznie (pierwsza figura z listy promocji albo hetman).</p>`+tb(['Kategoria / zapis','Co robi'],[
+ ['⏱ when checkmate happens:','Mat po ruchu (zdarzenie po zakończeniu ruchu).'],['⏱ when stalemate happens:','Pat po ruchu.'],['⏱ when a double move happens:','Pionek zrobił podwójny ruch.'],
+ ['📦 multiply x by 2 / divide x by 2','Mnożenie i dzielenie zmiennej.'],['📦 forget x','Usuwa zmienną.'],['📦 x is between 1 and 5','Czy liczba jest w przedziale (w obie strony).'],
+ ['🔀 unless warunek:','Odwrotność <code>if</code>.'],['🔀 until warunek:','Pętla powtarzana, dopóki warunek jest fałszywy.'],['🔀 x is between a and b','Warunek przedziału w <code>if</code>, <code>unless</code>, <code>while</code>.'],
+ ['🎯 all white pawns on rank 2','Filtr po rzędzie.'],['🎯 all pieces on file e','Filtr po kolumnie (<code>on file e</code>).'],['🎯 enemy pieces adjacent to piece','Figury obok (odległość 1), skrót od <code>within 1 of</code>.'],
+ ['🏷 copy tags from X to Y','Kopiuje tagi z jednej figury do innych.'],['🏷 rename tag "a" to "b" on X','Zmienia nazwę tagu (bez <code>on</code> — na wszystkich figurach).'],['🏷 tagged_count("t")','Funkcja: ile figur ma tag.'],
+ ['🖱 when a piece is double-clicked:','Podwójny klik na bierce.'],['🖱 when a piece is middle-clicked:','Środkowy przycisk myszy.'],['🖱 clear marks','Czyści wszystkie znaczniki pól.'],
+ ['⚡ unprotect X','Zdejmuje ochronę (zamrożenie zostaje).'],['⚡ convert X to white/black/enemy/friendly','Zmienia kolor figury (nie króla).'],['⚡ shuffle X','Losowo tasuje pozycje podanych figur (z tagami).'],
+ ['🧮 rotate(sq, 90)','Pole obrócone wokół środka planszy o 90°, 180°, 270°.'],['🧮 mirror(sq)','Pole odbite lustrzanie (a↔h).'],['🧮 between(a, b)','Pola między dwoma polami w jednej linii (rząd, kolumna, przekątna).'],
+ ['♞ can move like rook [up to 3]','W bloku <code>moves for</code>: ruchy jak wskazana figura (też własna), opcjonalnie z limitem pól. Też <code>can only move like</code> i <code>can capture like</code>.'],['♞ cannot move to X','Usuwa pola z ruchów dodanych wcześniej w tym bloku <code>moves for</code> (ruchy z tabeli figury zostają).'],['♞ restrict moves to X','Zawęża ruchy dodane wcześniej w tym bloku do podanych pól (ruchy z tabeli figury zostają).']])+pre(CSEX[CSEX.length-1][1])],
+ ['przyklady','📚 Przykłady',CSEX.map(x=>'<h3>'+E(x[0])+'</h3>'+pre(x[1])).join('')],
+ ['limity','🧱 Limity i błędy',`<ul><li>Skrypt: max 20000 znaków i 800 linii. Jedno zdarzenie: 60000 kroków. Zagnieżdżone funkcje: 25. Bloki <code>moves for</code>: 4000 kroków, tylko do odczytu.</li><li>Błąd składni pokaże <b>✔ Sprawdź skrypt</b> z numerem linii. Błąd w trakcie gry pojawi się jako ⚠ nad planszą i nie zawiesi partii.</li><li>Króle nie mogą być niszczone ani zamrażane.</li></ul>`],
+ ['nowosci','✨ Co nowego',`<ul><li><b>Usunięto hipnozę</b> (<code>hypnotize</code>, <code>release</code>, <code>is hypnotized</code>). Stare mody z tymi słowami pokażą błąd składni, usuń je ze skryptu.</li><li>Nowe: <code>tag</code>, <code>untag</code>, <code>has tag</code> / <code>tagged</code> (też w filtrach figur i zdarzeń), <code>.tags</code>, <code>push</code>, <code>clone</code>, <code>explode</code>, <code>neighbors</code>, <code>empty_squares</code>, <code>is_light</code>, <code>tags_of</code>, <code>sqrt pow ceil sign upper lower join reverse contains</code>.</li><li>Zdarzenia: <code>right-clicked</code> (figura i pole), <code>selected</code>, <code>check happens</code>, <code>castling happens</code>, <code>en passant happens</code>, <code>every N turns</code>. Akcje: <code>toggle</code>, <code>clear tags</code>, <code>mark</code>, <code>unmark</code>, <code>play sound</code>, <code>pass the turn</code>. Ponad 15 nowych funkcji.</li><li>Zapytania o figury i pola: <code>squares_of</code>, <code>pieces_on</code>, <code>of_kind</code>, <code>of_color</code>, <code>with_tag</code>, <code>only_empty</code>, <code>count_kind</code>, <code>where_is</code>, <code>born</code>, <code>index_of</code>, <code>take</code>, <code>kinds_on_board</code>.</li><li>Edytor: obrazki figur, tagi startowe, kolory planszy, duplikowanie figur, lustro pozycji, nowe gotowe ruchy.</li></ul>`]],
+ css=`*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0f1713;color:#efe9d8}header{padding:40px 20px;text-align:center;background:radial-gradient(900px 300px at 50% 0,#d4a73a33,#0000),#16251c}h1{margin:8px 0;font-size:2.6rem;letter-spacing:.12em;background:linear-gradient(90deg,#f3d98a,#d4a73a);-webkit-background-clip:text;background-clip:text;color:transparent}header p{opacity:.8;margin:0}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;position:sticky;top:0;background:#0f1713ee;z-index:5}nav a{color:#f3d98a;text-decoration:none;border:1px solid #35453b;border-radius:99px;padding:5px 12px;font-size:.85rem}main{max-width:860px;margin:auto;padding:6px 16px 60px}section{background:#1d2822;border:1px solid #35453b;border-left:4px solid #d4a73a;border-radius:14px;padding:4px 20px 16px;margin:18px 0}h2{color:#f3d98a}h3{color:#d4a73a}code{background:#0006;color:#f3d98a;padding:1px 6px;border-radius:5px;font-size:.9em}pre{background:#0a100d;border:1px solid #35453b;border-radius:10px;padding:12px;overflow:auto;font-size:.85rem;color:#cfe8d5}.tw{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #35453b;padding:7px 9px;text-align:left;vertical-align:top}th{color:#d4a73a}.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:14px 0}.flow b{background:#2f7040;border-radius:99px;padding:5px 12px;font-size:.85rem}.flow i{color:#d4a73a;font-style:normal}.po{fill:#f3d98a;stroke:#3a3326;stroke-width:1.5;stroke-linejoin:round}.pd{fill:none;stroke:#3a3326;stroke-width:1.3}.pd.f{fill:#3a3326}.new{background:#d4a73a;color:#241a05;border-radius:99px;font-size:.65rem;padding:1px 7px;font-weight:800;vertical-align:middle}svg.g{display:block;margin:14px auto;max-width:100%;height:auto}`,
+ html=`<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dokumentacja chess#</title><style>${css}</style><header>${hero}<h1>chess#</h1><p>Pełna dokumentacja języka skryptowego do modów szachowych</p></header><nav>${SEC.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</nav><main>${SEC.map(x=>`<section id="${x[0]}"><h2>${x[1]}</h2>${x[2]}</section>`).join('')}</main>`,
+ u=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');
+ a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000)}
+
+function csCheckUI(){const o=$('#csm'),sc=EDM.mod.script||'';if(!sc.trim()){o.textContent='Skrypt jest pusty.';return}const e=csCheck(EDM.mod);o.textContent=e||'✔ Składnia poprawna.'}
+function csKey(e){if(e.key=='Tab'){e.preventDefault();const t=e.target;t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');EDM.mod.script=t.value}}
+function csEx(i){if(EDM.mod.script&&EDM.mod.script.trim()&&!confirm('Zastąpić obecny skrypt przykładem?'))return;EDM.mod.script=CSEX[i][1];medit()}
+const CSHELP=`<p><b>Skrót.</b> Wcięcia jak w Pythonie, nagłówki kończą się „:”, komentarze od <code>#</code>. Zdarzenia: <code>when a turn ends:</code>, <code>when a piece tagged "x" moves:</code>… Akcje: <code>set</code>, <code>say</code>, <code>freeze</code>, <code>protect</code>, <code>transform</code>, <code>spawn</code>, <code>move</code>, <code>swap</code>, <code>destroy</code>, <code>tag</code>, <code>untag</code>, <code>push</code>, <code>clone</code>, <code>explode</code>. Własne ruchy: <code>moves for knight:</code> + <code>can move to step(from,0,3)</code>.</p><p><button class="sm on" onclick="openDocs()">📖 Pełna dokumentacja z grafiką (nowa karta)</button></p>`;
+
+
+/* ================= mini podgląd moda w edytorze (obok chess#) ================= */
+let PVS=null,PVM=null,PVC=null,PVH=[],PVsel=-1,PVerr='',PVlog='',PVmd=0;
+/* podmienia globalne S/MOD/SCR na stan podglądu, żeby użyć prawdziwego silnika gry */
+function pvWith(fn){const sv=[S,MOD,SCR,net];S=PVS;MOD=PVM;SCR=PVC;net=0;
+ try{return fn()}finally{PVS=S;S=sv[0];MOD=sv[1];SCR=sv[2];net=sv[3]}}
+function pvStart(){
+ const v=validMod(EDM.mod);
+ if(!v){PVS=null;PVerr=VERR||'Błąd moda';pvDraw();return}
+ PVM=v;PVC=null;PVerr='';
+ try{PVC=v.script&&v.script.trim()?csCompile(v.script,csKinds(v)):null}catch(e){PVerr='Błąd skryptu'}
+ buildU(v);
+ try{pvWith(()=>{S=fresh();Object.assign(S,{ph:'play',hm:0,mv:[],sv:{},frz:{},prt:{},skip:{},say:''});S.hist=[pk(S)];initTags();if(PVC)runStart()})}
+ catch(e){PVerr='Błąd startu: '+(e&&e.message||e)}
+ PVH=[];PVsel=-1;PVlog='';PVinfo='';pvDraw()}
+function pvUndo(){if(!PVH.length)return;PVS=PVH.pop();PVsel=-1;pvDraw()}
+/* ===== sandbox podglądu: narzędzia, własne pozycje, teleport, inspekcja ===== */
+let PVtool='play',PVpc='wP',PVtagv='x',PVn=2,PVfen='',PVevk='rclick',PVinfo='',PVbig=0,PVflip=0,PVswap=0,PVslot=null;
+const PVTL=[['play','▶ Graj'],['put','✏ Ustaw'],['del','🗑 Usuń'],['mv','✋ Teleport'],['ins','🔍 Sprawdź'],['tag','🏷 Tag'],['mark','📍 Znacznik'],['frz','❄ Zamroź'],['prt','🛡 Ochrona'],['ev','⚡ Zdarzenie']];
+const PVEL=[['rclick','PPM'],['mclick','Środkowy'],['dclick','Podwójny'],['sqclick','Pole (PPM)']];
+const pvSqn=j=>'abcdefgh'[j&7]+(8-(j>>3));
+const pvNm=p=>(p[0]=='w'?'białe ':'czarne ')+((PVM&&PVM.pieces[p[1]]&&PVM.pieces[p[1]].name)||p[1]);
+const pvClone=o=>JSON.parse(JSON.stringify(o));
+function pvStyle(){return PVbig?'flex:0 0 400px;max-width:100%':''}
+function pvTool(t){PVtool=t;PVsel=-1;if(t!='ins')PVinfo='';pvDraw()}
+function pvCastle(b){let c='';if(b[60]=='wK'){if(b[63]=='wR')c+='K';if(b[56]=='wR')c+='Q'}if(b[4]=='bK'){if(b[7]=='bR')c+='k';if(b[0]=='bR')c+='q'}return c}
+function pvClr(i){S.b[i]='';delete S.tg[i];delete S.frz[i];delete S.prt[i]}
+/* każda zmiana pozycji: zapis do historii (Cofnij), naprawa stanu, nowy hash powtórzeń */
+function pvMut(fn,msg){
+ if(!PVS)return;
+ PVH.push(pvClone(PVS));PVH.length>60&&PVH.shift();
+ try{pvWith(()=>{for(const T of['sv','tg','frz','prt','mk','skip','born'])S[T]=S[T]||{};fn();S.over=null;S.c=pvCastle(S.b);S.ep=-1;S.hist=[pk(S)]})}
+ catch(e){PVerr='Błąd: '+(e&&e.message||e)}
+ PVsel=-1;if(msg)PVlog=msg;pvDraw()}
+function pvMoveState(a,b,swap){
+ for(const T of[S.tg,S.frz,S.prt]){const x=T[a],y=T[b];
+  if(swap){if(y!==undefined)T[a]=y;else delete T[a];if(x!==undefined)T[b]=x;else delete T[b]}
+  else{if(x!==undefined)T[b]=x;else delete T[b];delete T[a]}}}
+function pvClick(i,e){
+ if(!PVS)return;
+ if(e&&(e.shiftKey||e.ctrlKey||e.altKey))return pvEv('rclick',i);
+ const sq=pvSqn(i),p=PVS.b[i];
+ switch(PVtool){
+ case'put':
+  if(p==PVpc)return pvMut(()=>pvClr(i),'Usunięto '+pvNm(PVpc)+' z '+sq);
+  return pvMut(()=>{pvClr(i);S.b[i]=PVpc;const tg=PVM.pieces[PVpc[1]]&&PVM.pieces[PVpc[1]].tags;if(tg&&tg.length)S.tg[i]=[...tg]},'Postawiono: '+pvNm(PVpc)+' na '+sq);
+ case'del':
+  if(!p){PVlog=sq+': puste pole';return pvDraw()}
+  return pvMut(()=>pvClr(i),'Usunięto: '+pvNm(p)+' z '+sq);
+ case'mv':{
+  if(PVsel<0){if(!p){PVlog=sq+': wybierz bierkę do teleportu';return pvDraw()}PVsel=i;PVlog='Teleport: wybrano '+pvNm(p)+' z '+sq+' — kliknij pole docelowe';return pvDraw()}
+  const from=PVsel;if(from==i){PVsel=-1;PVlog='Anulowano';return pvDraw()}
+  const fp=PVS.b[from],tp=PVS.b[i];
+  return pvMut(()=>{if(tp&&PVswap){const x=S.b[from];S.b[from]=S.b[i];S.b[i]=x;pvMoveState(from,i,1)}else{S.b[i]=S.b[from];S.b[from]='';pvMoveState(from,i,0)}S.last=[from,i]},
+   (tp&&PVswap?'Zamieniono ':'Teleport: ')+pvNm(fp)+' '+pvSqn(from)+' → '+sq+(tp&&!PVswap?' (zbito '+pvNm(tp)+')':''))}
+ case'ins':return pvInspect(i);
+ case'tag':{
+  if(!p){PVlog=sq+': tag dotyczy bierki';return pvDraw()}
+  const g=PVtagv.trim().slice(0,24);if(!g){PVlog='Wpisz nazwę tagu';return pvDraw()}
+  return pvMut(()=>{const a=S.tg[i]||[],k=a.indexOf(g);if(k>=0)a.splice(k,1);else if(a.length<8)a.push(g);if(a.length)S.tg[i]=a;else delete S.tg[i]},'Tag „'+g+'” przełączony na '+sq)}
+ case'mark':{
+  const g=PVtagv.trim().slice(0,24);if(!g){PVlog='Wpisz nazwę znacznika';return pvDraw()}
+  return pvMut(()=>{const a=(S.mk[i]||[]);const k=a.indexOf(g);if(k>=0)a.splice(k,1);else if(a.length<6)a.push(g);if(a.length)S.mk[i]=a;else delete S.mk[i]},'Znacznik „'+g+'” przełączony na '+sq)}
+ case'frz':case'prt':{
+  if(!p){PVlog=sq+': dotyczy bierki';return pvDraw()}
+  const f=PVtool=='frz';
+  if(f&&p[1]=='K'){PVlog='Króla nie można zamrozić (jak w skrypcie)';return pvDraw()}
+  return pvMut(()=>{const T=f?S.frz:S.prt;if(T[i])delete T[i];else T[i]={n:Math.max(1,PVn|0)}},(f?'Zamrożenie':'Ochrona')+' przełączona na '+sq)}
+ case'ev':return pvEv(PVevk,i);
+ }
+ try{pvWith(()=>{
+  if(S.over)return;
+  const L=legal(S),p=S.b[i];
+  if(p&&p[0]==S.turn){PVsel=i;csUI('select',i)}
+  else if(PVsel>=0){const ms=L.filter(m=>m.f==PVsel&&m.t==i);
+   if(ms.length){PVH.push(JSON.parse(JSON.stringify(S)));PVH.length>60&&PVH.shift();PVsel=-1;play(ms[0])}else PVsel=-1}
+ })}catch(e){PVerr='Błąd: '+(e&&e.message||e)}
+ pvDraw()}
+/* sprawdzenie co jest na polu: bierka, tagi, znaczniki, blokady, ruchy, kto atakuje */
+function pvInspect(i){
+ PVinfo=pvWith(()=>{
+  const p=S.b[i],mk=(S.mk||{})[i]||[];let h='<b>🔍 '+pvSqn(i)+'</b> (x='+(i&7)+', y='+(7-(i>>3))+') — ';
+  h+=p?esc(pvNm(p))+' ['+esc(p[1])+']':'puste pole';
+  if(p){const tg=(S.tg||{})[i]||[];h+='<br>🏷 tagi: '+(tg.length?esc(tg.join(', ')):'brak');
+   if(S.frz&&S.frz[i])h+='<br>❄ zamrożona jeszcze na '+S.frz[i].n+' ruch(y) właściciela';
+   if(S.prt&&S.prt[i])h+='<br>🛡 chroniona jeszcze '+S.prt[i].n+' ruch(y) właściciela';
+   try{const L=genMod?(MOD?genMod({...S,turn:p[0]}):gen({...S,turn:p[0]})):[];const to=[...new Set(L.filter(m=>m.f==i).map(m=>pvSqn(m.t)))];
+    h+='<br>➡ ruchy'+(p[0]!=S.turn?' (hipotetyczne, nie jej tura)':'')+': '+(to.length?to.join(', '):'brak')}catch(e){}}
+  h+='<br>📍 znaczniki pola: '+(mk.length?esc(mk.join(', ')):'brak');
+  const at={w:[],b:[]};
+  for(const c of['w','b'])for(let j=0;j<64;j++){if(j==i||!S.b[j]||S.b[j][0]!=c)continue;try{if((MOD?pgen(S.b,j,c,1):gen({...S,turn:c}).filter(m=>m.f==j)).some(m=>m.t==i))at[c].push(pvSqn(j))}catch(e){}}
+  h+='<br>⚔ atakują pole — białe: '+(at.w.join(', ')||'—')+' · czarne: '+(at.b.join(', ')||'—');
+  return h});
+ PVlog='';pvDraw()}
+/* przyciski tury / pozycji */
+function pvFlipTurn(){pvMut(()=>{S.turn=S.turn=='w'?'b':'w';S.xt=null},'Ruch ma teraz: '+(PVS.turn=='w'?'czarne':'białe'))}
+function pvSkipTurn(c){pvMut(()=>{S.skip[c]=Math.min(3,(S.skip[c]||0)+1)},(c=='w'?'Białe':'Czarne')+' stracą swoją następną turę (skrypt „skip the next turn of…”)')}
+function pvSkipClr(){pvMut(()=>{S.skip={}},'Wyczyszczono utracone tury')}
+function pvLoseNow(){pvMut(()=>{S.turn=S.turn=='w'?'b':'w'},(PVS.turn=='w'?'Białe':'Czarne')+' tracą turę teraz (jak „pass the turn”)')}
+function pvClear(){pvMut(()=>{S.b=Array(64).fill('');S.tg={};S.frz={};S.prt={};S.mk={};S.last=null},'Plansza wyczyszczona — ustaw bierki narzędziem ✏')}
+function pvStartPos(){pvMut(()=>{S.b=fen(PVM.start);S.turn='w';S.tg={};S.frz={};S.prt={};S.mk={};S.skip={};S.mv=[];S.last=null;S.hm=0;initTags()},'Wczytano pozycję startową moda')}
+function pvRemap(f,msg){pvMut(()=>{const nb=Array(64).fill('');for(let i=0;i<64;i++)nb[f(i)]=S.b[i];S.b=nb;for(const T of['tg','frz','prt','mk']){const o=S[T],n={};for(const k in o)n[f(+k)]=o[k];S[T]=n}S.last=null},msg)}
+function pvMirV(){pvRemap(i=>(7-(i>>3))*8+(i&7),'Odbicie góra↔dół')}
+function pvMirH(){pvRemap(i=>(i>>3)*8+(7-(i&7)),'Odbicie lewo↔prawo')}
+function pvSwapCol(){pvMut(()=>{S.b=S.b.map(x=>x?(x[0]=='w'?'b':'w')+x[1]:'')},'Zamieniono kolory bierek')}
+function pvSave(){PVslot=pvClone(PVS);PVlog='💾 Zapisano pozycję do slotu';pvDraw()}
+function pvLoad(){if(!PVslot){PVlog='Slot jest pusty';return pvDraw()}PVH.push(pvClone(PVS));PVS=pvClone(PVslot);PVsel=-1;PVlog='📂 Wczytano pozycję ze slotu';pvDraw()}
+function pvFenOut(){PVfen=toFen(PVS.b)+' '+PVS.turn;PVlog='Pozycja zapisana w polu FEN (możesz skopiować)';pvDraw()}
+function pvFenIn(){
+ const w=PVfen.trim().split(/\s+/),sb=w[0]||'';
+ if(!/^[A-Za-z1-8\/]{1,120}$/.test(sb)){PVlog='FEN: niedozwolone znaki';return pvDraw()}
+ const rows=sb.split('/');if(rows.length!=8||rows.some(r=>[...r].reduce((a,c)=>a+(+c||1),0)!=8)){PVlog='FEN: potrzeba 8 rzędów po 8 pól';return pvDraw()}
+ const nb=fen(sb);if(nb.some(x=>x&&!PVM.pieces[x[1]])){PVlog='FEN: figura, której nie ma w modzie';return pvDraw()}
+ const tr=w[1]=='b'?'b':'w';
+ pvMut(()=>{S.b=nb;S.turn=tr;S.tg={};S.frz={};S.prt={};S.mk={};S.last=null;initTags()},'Wczytano pozycję z FEN (ruch: '+(tr=='w'?'białe':'czarne')+')')}
+function pvAsStart(){
+ if(!PVS)return;const sb=toFen(PVS.b),er=startErr(sb,EDM.mod.pieces);
+ if(er){PVlog='Nie można użyć jako startu: '+er;return pvDraw()}
+ EDM.mod.start=sb;PVlog='📌 Ustawiono jako pozycję startową moda (zapisz mod, żeby zachować). Reset użyje nowej pozycji.';pvDraw()}
+function pvRandom(n){
+ if(!PVS)return;PVH.push(pvClone(PVS));PVH.length>60&&PVH.shift();let k=0;
+ try{pvWith(()=>{for(;k<n&&!S.over;k++){const L=legal(S);if(!L.length)break;play(L[Math.random()*L.length|0])}})}catch(e){PVerr='Błąd: '+(e&&e.message||e)}
+ PVsel=-1;PVlog='🎲 Wykonano losowych ruchów: '+k;pvDraw()}
+const PVN={rclick:'PPM',mclick:'środkowy klik',dclick:'podwójny klik',sqclick:'PPM (pole)'};
+function pvEv(evn,i){
+ if(!PVS)return;
+ const sq='abcdefgh'[i&7]+(8-(i>>3)),nm=PVN[evn]+' '+sq+': ';
+ try{pvWith(()=>{
+  const n=SCR?SCR.ev.filter(h=>h.ev==evn||((evn=='rclick'||evn=='sqclick')&&h.ev=='sqclick')).length:0,t0=JSON.stringify([S.tg,S.mk,S.b,S.frz,S.sv]);
+  if(S.over){PVlog=nm+'gra zakończona';return}
+  if(!SCR){PVlog=nm+'mod nie ma skryptu';return}
+  if(!n){PVlog=nm+'skrypt nie ma tego zdarzenia';return}
+  if(!S.b[i]&&evn!='sqclick'&&!(evn=='rclick'&&SCR.ev.some(h=>h.ev=='sqclick'))){PVlog=nm+'puste pole — zdarzenie dotyczy bierki';return}
+  if(evn!='sqclick')csUI(evn,i);if(evn=='rclick'||evn=='sqclick')csUI('sqclick',i);
+  PVlog=nm+'wywołano zdarzenie ('+(JSON.stringify([S.tg,S.mk,S.b,S.frz,S.sv])==t0?'nic się nie zmieniło — sprawdź warunki':'zmiana zapisana')+')'})}
+ catch(e){PVerr='Błąd: '+(e&&e.message||e)}
+ pvDraw()}
+const pvSq=e=>e.target&&e.target.closest?e.target.closest('#pvb .sq'):null;
+document.addEventListener('mousedown',e=>{const q=pvSq(e);if(q&&(e.button==2||e.button==1)){e.preventDefault();PVmd=Date.now();pvEv(e.button==2?'rclick':'mclick',+q.dataset.i)}});
+document.addEventListener('contextmenu',e=>{const q=pvSq(e);if(!q)return;e.preventDefault();if(Date.now()-PVmd>700)pvEv('rclick',+q.dataset.i)});
+document.addEventListener('auxclick',e=>{if(e.button==1&&pvSq(e))e.preventDefault()});
+document.addEventListener('dblclick',e=>{const q=pvSq(e);if(q)pvEv('dclick',+q.dataset.i)});
+function pvHTML(){
+ if(!PVS)return`<div class="pvh">👁 Podgląd moda</div>${PVerr?`<p class="hint" style="color:#ff8a80">⚠ ${esc(PVerr)}</p>`:'<p class="hint">Piaskownica do sprawdzania moda i skryptu: własne pozycje, teleport bierek, inspekcja pól, tagi, zamrażanie, utrata tury.</p>'}<button class="sm on" onclick="pvStart()">▶ Uruchom podgląd</button>`;
+ buildU(PVM);
+ const out=pvWith(()=>{
+  const L=S.over?[]:legal(S),dr=L.length?drawReason(S):'',kp=S.b.indexOf(S.turn+'K'),
+   chk=kp>=0&&att(S.b,kp,S.turn=='w'?'b':'w'),tg=(PVtool=='play'&&PVsel>=0)?L.filter(m=>m.f==PVsel).map(m=>m.t):[];
+  let msg;
+  if(S.over)msg=S.over.r;
+  else if(dr)msg='Remis — '+dr;
+  else if(!L.length)msg=chk?'Mat! Wygrywają '+(S.turn=='w'?'czarne':'białe'):'Pat — remis';
+  else msg=(S.turn=='w'?'Ruch: białe':'Ruch: czarne')+(chk?' — szach!':'');
+  let h='';
+  for(let n=0;n<64;n++){const i=PVflip?63-n:n,p=S.b[i],t=S.tg&&S.tg[i],sn=pvSqn(i),ttl=sn+(p?' · '+pvNm(p):'')+(t&&t.length?' · '+t.join(', '):'');
+   h+=`<div class="sq ${((i>>3)+(i&7))%2?'d':'l'}${i==PVsel?' sel':''}${S.last&&S.last.includes(i)?' lm':''}${chk&&i==kp?' ck':''}${S.mk&&S.mk[i]?' mk':''}${tg.includes(i)?' tg':''}${tg.includes(i)&&p?' cap':''}${S.frz&&S.frz[i]?' fz':''}${t&&t.length?' tgd':''}" data-i="${i}" onclick="pvClick(${i},event)" title="${esc(ttl)}">${p?`<span class="${p[0]}">${U[p[1]]||'?'}\uFE0E</span>`:''}${t&&t.length?`<i class="tb">${t.length}</i>`:''}${S.frz&&S.frz[i]?'<i class="fzi">❄</i>':''}${S.prt&&S.prt[i]?'<i class="pri">🛡</i>':''}</div>`}
+  let sv='';try{const k=Object.keys(S.sv||{});if(k.length)sv='<br>📦 '+esc(JSON.stringify(S.sv).slice(0,140))}catch(e){}
+  const fz=S.frz?Object.keys(S.frz).length:0,tl=Object.keys(S.tg||{}).filter(k=>S.b[k]).map(k=>pvSqn(+k)+': '+S.tg[k].join(', '));
+  const sk=Object.entries(S.skip||{}).filter(([c,n])=>n>0).map(([c,n])=>(c=='w'?'białe':'czarne')+'×'+n);
+  return{h,msg,sv,tl,say:S.say,n:(S.mv||[]).length,fz,sk}});
+ if(EDM&&EDM.mod)buildU(EDM.mod);
+ const tb=PVTL.map(([k,l])=>`<button class="xs ${PVtool==k?'on':''}" onclick="pvTool('${k}')">${l}</button>`).join('');
+ let opt='';
+ if(PVtool=='put'){opt='<div>'+[...pkOf(PVM)].map(k=>['w','b'].map(c=>`<button class="xs ${PVpc==c+k?'on':''}" title="${esc(c=='w'?'białe':'czarne')} ${esc((PVM.pieces[k]||{}).name||k)}" onclick="PVpc='${c}${k}';pvDraw()"><span class="${c} pvpg">${U[k]||'?'}\uFE0E</span></button>`).join('')).join('')+'</div><span class="hint" style="font-size:.7rem">Klik na to samo pole z tą samą bierką = usuń.</span>'}
+ else if(PVtool=='mv')opt=`<label class="hint" style="font-size:.74rem"><input type="checkbox" ${PVswap?'checked':''} onchange="PVswap=+this.checked"> przy zajętym polu zamień miejscami (zamiast bić)</label><br><span class="hint" style="font-size:.7rem">Teleport ignoruje zasady szachów. Tagi, zamrożenie i ochrona jadą z bierką.</span>`;
+ else if(PVtool=='tag'||PVtool=='mark')opt=`<input type="text" maxlength="24" value="${esc(PVtagv)}" oninput="PVtagv=this.value" placeholder="nazwa ${PVtool=='tag'?'tagu':'znacznika'}">`;
+ else if(PVtool=='frz'||PVtool=='prt')opt=`<label class="hint" style="font-size:.74rem">na <input type="number" min="1" max="99" value="${PVn}" oninput="PVn=+this.value||1"> ruchów właściciela</label>`;
+ else if(PVtool=='ev')opt='<div>'+PVEL.map(([k,l])=>`<button class="xs ${PVevk==k?'on':''}" onclick="PVevk='${k}';pvDraw()">${l}</button>`).join('')+'</div><span class="hint" style="font-size:.7rem">Klik na pole = wywołanie zdarzenia skryptu (także na telefonie).</span>';
+ else if(PVtool=='ins')opt='<span class="hint" style="font-size:.7rem">Kliknij pole, żeby zobaczyć, co na nim jest.</span>';
+ else if(PVtool=='del')opt='<span class="hint" style="font-size:.7rem">Klik = usuń bierkę z pola.</span>';
+ const st=out.sk.length?`<br>⛔ tracą turę: ${esc(out.sk.join(', '))}`:'';
+ return`<div class="pvh">👁 Podgląd moda</div><div class="pvtools">${tb}${opt?`<div>${opt}</div>`:''}</div><div id="pvb" style="${PVbig?'--s:44px':''}">${out.h}</div><div class="pvs"><b>${esc(out.msg)}</b>${st}${out.say?`<br>💬 ${esc(out.say)}`:''}${out.sv}${out.tl.length?`<div class="pvt">🏷 ${esc(out.tl.join(' · '))}</div>`:''}<span class="hint">ruchów: ${out.n}${out.fz?' · ❄ '+out.fz:''}</span></div>${PVinfo?`<div class="pvinfo">${PVinfo}</div>`:''}${PVerr?`<p class="hint" style="color:#ff8a80">⚠ ${esc(PVerr)}</p>`:''}${PVlog?`<p class="pvt">${esc(PVlog)}</p>`:''}
+<div class="pvtools"><b>Gra</b><button class="xs" onclick="pvStart()">↺ Reset</button><button class="xs" onclick="pvUndo()" ${PVH.length?'':'disabled'}>↶ Cofnij</button><button class="xs" onclick="pvRandom(1)">🎲 Ruch</button><button class="xs" onclick="pvRandom(10)">🎲 ×10</button><button class="xs" onclick="PVflip=!PVflip;pvDraw()">🔃 Obróć</button><button class="xs ${PVbig?'on':''}" onclick="PVbig=!PVbig;pvDraw();{const e=document.getElementById('pvw');if(e)e.style.cssText=pvStyle()}">⛶ Większy</button>
+<b>Tura</b><button class="xs" onclick="pvFlipTurn()">⇄ Zmień stronę</button><button class="xs" onclick="pvLoseNow()">⛔ Strać turę teraz</button><button class="xs" onclick="pvSkipTurn('w')">⛔ Białe stracą następną</button><button class="xs" onclick="pvSkipTurn('b')">⛔ Czarne stracą następną</button><button class="xs" onclick="pvSkipClr()">✖ Wyczyść</button>
+<b>Pozycja</b><button class="xs" onclick="pvClear()">🧹 Pusta</button><button class="xs" onclick="pvStartPos()">♟ Start moda</button><button class="xs" onclick="pvMirV()">↕ Odbij</button><button class="xs" onclick="pvMirH()">↔ Odbij</button><button class="xs" onclick="pvSwapCol()">🎨 Zamień kolory</button><button class="xs" onclick="pvSave()">💾 Zapisz</button><button class="xs" onclick="pvLoad()" ${PVslot?'':'disabled'}>📂 Wczytaj</button>
+<input type="text" id="pvf" placeholder="FEN, np. 4k3/8/8/8/8/8/4P3/4K3 w" value="${esc(PVfen)}" oninput="PVfen=this.value" style="margin-top:4px"><button class="xs" onclick="pvFenIn()">⬆ Wczytaj FEN</button><button class="xs" onclick="pvFenOut()">⬇ Pokaż FEN</button><button class="xs" onclick="cp('pvf')">📋 Kopiuj</button><button class="xs" onclick="pvAsStart()">📌 Użyj jako start moda</button></div>
+<p class="hint" style="font-size:.7rem;margin:4px 0 0">Tryb ▶ Graj: klik bierki i pola docelowego. Shift/Ctrl/PPM = right-clicked, środkowy = middle-clicked, podwójny = double-clicked. Po zmianie skryptu lub figur kliknij ↺ Reset.</p>`}
+function pvDraw(){const e=document.getElementById('pvw');if(e){e.innerHTML=pvHTML();e.style.cssText=pvStyle()}}
+$('#bd').addEventListener('contextmenu',e=>{const q=e.target.closest('.sq');if(!q||!MOD||!SCR||!S||S.ph!='play')return;e.preventDefault();const i=+q.dataset.i;csUI('rclick',i);csUI('sqclick',i);render()});
+$('#bd').addEventListener('dblclick',e=>{const q=e.target.closest('.sq');if(!q||!MOD||!SCR||!S||S.ph!='play')return;csUI('dclick',+q.dataset.i);render()});
+$('#bd').addEventListener('mousedown',e=>{if(e.button==1&&e.target.closest('.sq'))e.preventDefault()});
+$('#bd').addEventListener('auxclick',e=>{if(e.button!=1)return;const q=e.target.closest('.sq');if(!q||!MOD||!SCR||!S||S.ph!='play')return;e.preventDefault();csUI('mclick',+q.dataset.i);render()});
+/* linki: #mod=… (cały mod w linku) i ?pub=KOD */
+{const h=location.hash.match(/^#mod=([A-Za-z0-9%+\/=_-]+)$/);
+ if(h){try{const v=validMod(JSON.parse(TD.decode(ub(decodeURIComponent(h[1])))));
+  if(v&&confirm('Zapisać mod „'+v.name+'” (autor: '+(v.author||'—')+') w Twojej bibliotece?'))addLib(v).then(()=>{show('mods');mrender()});else if(!v)alert('Niepoprawny mod w linku')}catch(e){alert('Niepoprawny link z modem')}
+  history.replaceState(null,'',location.pathname+location.search)}
+ const pu=new URLSearchParams(location.search).get('pub');if(pu&&/^[A-Za-z]{6}$/.test(pu)){show('mods');mrender();$('#pc').value=pu.toUpperCase();pubGet(pu)}}
 </script></body></html>
